@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMPORAL AI — The AI That Could Have Changed the Past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#39ff7a; --gd:rgba(57,255,122,.25); --a:#ffb000; --r:#ff3b3b; --c:#4de1ff; --w:#eafff0; --m:#ff7ad9;
+  --bg:#010603;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--g);font-family:'VT323',ui-monospace,monospace;}
+body{overflow:hidden}
+#crt{position:relative;height:100vh;display:flex;flex-direction:column;padding:10px 14px 12px;
+  background:radial-gradient(ellipse at center,#04150a 0%,#010603 70%,#000 100%);
+  text-shadow:0 0 6px rgba(57,255,122,.55);animation:flicker 6s infinite;}
+@keyframes flicker{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.94}52%{opacity:1}}
+header{display:flex;align-items:center;gap:16px;font-size:22px;border-bottom:1px solid var(--gd);padding:0 4px 6px;flex:0 0 auto}
+header .brand{letter-spacing:2px}
+header #status{flex:1;color:var(--a);text-shadow:0 0 6px rgba(255,176,0,.5)}
+header button{font:inherit;font-size:18px;background:transparent;color:var(--g);border:1px solid var(--gd);padding:2px 10px;cursor:pointer;text-shadow:inherit}
+header button:hover{border-color:var(--g)}
+main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;min-height:0;padding-top:10px}
+#screenWrap{min-width:0;display:flex;align-items:center;justify-content:center}
+#screen{position:relative;width:100%;border:1px solid var(--gd);box-shadow:0 0 24px rgba(57,255,122,.15) inset,0 0 18px rgba(57,255,122,.08)}
+#cv{display:block;width:100%;aspect-ratio:16/9;height:auto;cursor:default}
+#term{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid var(--gd);padding:8px 10px;background:rgba(0,20,8,.35)}
+#log{flex:1 1 auto;overflow-y:auto;font-size:20px;line-height:1.2;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gd) transparent}
+#log .line{white-space:pre-wrap;word-wrap:break-word;margin:0 0 4px}
+.sys{color:rgba(57,255,122,.65)}
+.red{color:var(--r);text-shadow:0 0 6px rgba(255,59,59,.55)}
+.ai{color:var(--c);text-shadow:0 0 6px rgba(77,225,255,.55)}
+.amb{color:var(--a);text-shadow:0 0 6px rgba(255,176,0,.5)}
+.user{color:var(--w)}
+.big{font-size:26px;letter-spacing:1px}
+.sent{color:var(--w);margin-left:4px}
+.lbl{color:var(--a);font-size:17px}
+.g-trig{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+.g-pp{color:var(--c)}
+.g-wh{color:var(--m);text-shadow:0 0 6px rgba(255,122,217,.5)}
+.legend{font-size:16px;color:rgba(234,255,240,.7)}
+#actions{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 6px;min-height:44px}
+#actions button{font:inherit;font-size:19px;background:rgba(57,255,122,.06);color:var(--g);border:1px solid var(--gd);padding:3px 10px;cursor:pointer;text-shadow:inherit}
+#actions button:hover,#actions button:focus-visible{background:rgba(57,255,122,.18);border-color:var(--g);outline:none}
+#actions button.pri{border-color:var(--g)}
+#actions button.aib{color:var(--c);border-color:var(--c);background:rgba(77,225,255,.08)}
+#actions button.redb{color:var(--r);border-color:var(--r);background:rgba(255,59,59,.08)}
+#prompt{display:flex;align-items:center;gap:8px;border-top:1px solid var(--gd);padding-top:6px;font-size:22px}
+#cmd{flex:1;background:transparent;border:none;outline:none;color:var(--w);font:inherit;font-size:22px;caret-color:var(--g)}
+#cmd::placeholder{color:rgba(57,255,122,.35)}
+.scan{pointer-events:none;position:fixed;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.22) 3px);z-index:5}
+.vignette{pointer-events:none;position:fixed;inset:0;box-shadow:inset 0 0 140px rgba(0,0,0,.85);z-index:6}
+#bootCatcher{position:fixed;inset:0;z-index:10;cursor:pointer;background:transparent}
+.shake{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,-1px)}100%{transform:translate(2px,3px)}}
+@media (max-width:900px){
+  body{overflow:auto}
+  #crt{height:auto;min-height:100vh}
+  main{grid-template-columns:1fr}
+  #term{height:52vh}
+  header{font-size:17px;gap:8px}
+  header .brand{display:none}
+  header button{font-size:15px}
+  #log{font-size:18px}
+  #actions button{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){#crt{animation:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="crt">
+  <header>
+    <span class="brand">■ TEMPORAL AI</span>
+    <span id="status">SYSTEM OFFLINE</span>
+    <button id="snd" type="button">SOUND: ON</button>
+  </header>
+  <main>
+    <section id="screenWrap"><div id="screen"><canvas id="cv" aria-label="Simulation screen"></canvas></div></section>
+    <section id="term">
+      <div id="log" aria-live="polite"></div>
+      <div id="actions"></div>
+      <form id="prompt" autocomplete="off"><span>&gt;</span><input id="cmd" spellcheck="false" placeholder="type a command… (help)"></form>
+    </section>
+  </main>
+</div>
+<div class="scan"></div><div class="vignette"></div>
+<div id="bootCatcher" title="Click to boot"></div>
+
+<script>
+/* =========================================================
+   TEMPORAL AI — The AI That Could Have Changed the Past
+   Created by Rodrigo Farid Córdoba
+   ========================================================= */
+
+/* ---------- utilities ---------- */
+const W = 800, H = 450;
+const RGB = { g:[57,255,122], a:[255,176,0], r:[255,59,59], c:[77,225,255], w:[234,255,240], m:[255,122,217] };
+const COL = { g:'#39ff7a', a:'#ffb000', r:'#ff3b3b', c:'#4de1ff', w:'#eafff0', m:'#ff7ad9', bg:'#010603' };
+const rgba = (k, a) => `rgba(${RGB[k][0]},${RGB[k][1]},${RGB[k][2]},${a})`;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const rnd = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const blink = (t, rate = 2) => Math.floor(t * rate) % 2 === 0;
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const pad = n => String(n).padStart(2, '0');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function T(c, s, x, y, { size = 18, color = COL.g, align = 'left', glow = 6, max = 0 } = {}) {
+  c.font = `${size}px VT323, ui-monospace, monospace`;
+  c.textAlign = align; c.textBaseline = 'alphabetic';
+  c.fillStyle = color; c.shadowColor = color; c.shadowBlur = glow;
+  if (max) c.fillText(s, x, y, max); else c.fillText(s, x, y); c.shadowBlur = 0;
+}
+function L(c, x1, y1, x2, y2, color, w = 1) { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+function O(c, x, y, r, { fill = null, stroke = null, w = 1 } = {}) {
+  c.beginPath(); c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; c.stroke(); }
+}
+function infoBox(c, x, y, w, lines, t, t0, key = 'c') {
+  const shown = lines.filter((_, i) => t > t0 + i * 0.4);
+  if (!shown.length) return;
+  const h = 14 + shown.length * 21;
+  c.fillStyle = 'rgba(0,14,18,.88)'; c.fillRect(x, y, w, h);
+  c.strokeStyle = COL[key]; c.lineWidth = 1; c.strokeRect(x, y, w, h);
+  shown.forEach((s, i) => T(c, s, x + 10, y + 25 + i * 21, { size: i === 0 ? 19 : 17, color: i === 0 ? COL[key] : COL.w, glow: i === 0 ? 6 : 0, max: w - 20 }));
+}
+function stamp(c, text, x, y, color, rot = -0.2, size = 18) {
+  c.save(); c.translate(x, y); c.rotate(rot);
+  c.font = `${size}px VT323, monospace`;
+  const w = c.measureText(text).width + 14, h = size + 6;
+  c.strokeStyle = color; c.lineWidth = 2; c.strokeRect(-w / 2, -h / 2 - size * 0.3, w, h);
+  c.restore();
+  c.save(); c.translate(x, y); c.rotate(rot); T(c, text, 0, 0, { size, color, align: 'center' }); c.restore();
+}
+
+/* ---------- audio (all synthesized, no files) ---------- */
+const AudioFX = (() => {
+  let ac = null, master = null, nbuf = null, on = true, hum = null;
+  function init() {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = 0.45; master.connect(ac.destination);
+      nbuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+      const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { ac = null; }
+  }
+  const ok = () => ac && on;
+  function tone(f, dur, { type = 'square', vol = 0.06, delay = 0, slide = null, attack = 0.005 } = {}) {
+    if (!ok()) return;
+    const t0 = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function noise(dur, { vol = 0.2, freq = 1000, ftype = 'lowpass', delay = 0, attack = 0.005, q = 1, sweep = null } = {}) {
+    if (!ok()) return;
+    const t0 = ac.currentTime + delay, s = ac.createBufferSource(); s.buffer = nbuf; s.loop = true;
+    const f = ac.createBiquadFilter(); f.type = ftype; f.frequency.setValueAtTime(freq, t0); f.Q.value = q;
+    if (sweep) f.frequency.exponentialRampToValueAtTime(sweep, t0 + dur);
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t0, Math.random()); s.stop(t0 + dur + 0.05);
+  }
+  const fx = {
+    init,
+    get on() { return on; },
+    toggle() { on = !on; if (!on) fx.humStop(); return on; },
+    key() { noise(0.02, { vol: 0.04, freq: 2600, ftype: 'highpass' }); },
+    tick() { noise(0.03, { vol: 0.12, freq: 1800, ftype: 'bandpass', q: 4 }); tone(140, 0.03, { vol: 0.03 }); },
+    beep() { tone(880, 0.09, { vol: 0.05 }); },
+    boot() { tone(110, 0.7, { type: 'sawtooth', vol: 0.05, slide: 440 }); tone(880, 0.15, { vol: 0.04, delay: 0.7 }); tone(1320, 0.2, { vol: 0.04, delay: 0.85 }); },
+    chime() { [660, 880, 1320].forEach((f, i) => tone(f, 0.4, { type: 'sine', vol: 0.09, delay: i * 0.09 })); },
+    alarm() { for (let i = 0; i < 4; i++) { tone(760, 0.18, { vol: 0.05, delay: i * 0.4 }); tone(520, 0.18, { vol: 0.05, delay: i * 0.4 + 0.2 }); } },
+    warn() { tone(440, 0.15, { vol: 0.06 }); tone(440, 0.15, { vol: 0.06, delay: 0.22 }); },
+    siren() { for (let i = 0; i < 3; i++) { tone(600, 0.45, { type: 'sawtooth', vol: 0.035, delay: i * 0.9, slide: 1200 }); tone(1200, 0.42, { type: 'sawtooth', vol: 0.035, delay: i * 0.9 + 0.45, slide: 600 }); } },
+    boom() { noise(2.4, { vol: 0.75, freq: 900, sweep: 60, attack: 0.01 }); tone(70, 1.8, { type: 'sine', vol: 0.5, slide: 28 }); },
+    thud() { noise(0.7, { vol: 0.4, freq: 500, sweep: 80 }); tone(90, 0.5, { type: 'sine', vol: 0.25, slide: 40 }); },
+    rumble() { noise(4, { vol: 0.6, freq: 140, attack: 0.6 }); tone(38, 4, { type: 'sine', vol: 0.25, attack: 0.5 }); },
+    rumbleLow() { noise(2, { vol: 0.2, freq: 110, attack: 0.4 }); },
+    bell() { [[520, 0.05], [1040, 0.02], [1560, 0.012]].forEach(([f, v]) => tone(f, 1.8, { type: 'sine', vol: v, attack: 0.002 })); },
+    whoosh() { noise(0.9, { vol: 0.25, freq: 300, ftype: 'bandpass', q: 2, sweep: 4000, attack: 0.25 }); },
+    drone() { tone(55, 3, { type: 'sawtooth', vol: 0.05, attack: 0.4 }); tone(58, 3, { type: 'sawtooth', vol: 0.04, attack: 0.4 }); },
+    humStart() {
+      if (!ok() || hum) return;
+      const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = 60; f.type = 'lowpass'; f.frequency.value = 420;
+      g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.045, ac.currentTime + 0.5);
+      o.connect(f); f.connect(g); g.connect(master); o.start(); hum = { o, g };
+    },
+    humSet(freq) { if (hum) hum.o.frequency.setTargetAtTime(freq, ac.currentTime, 0.05); },
+    humStop() {
+      if (!hum) return; const h = hum; hum = null;
+      try { h.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08); h.o.stop(ac.currentTime + 0.5); } catch (e) {}
+    }
+  };
+  return fx;
+})();
+
+/* ---------- HUD ---------- */
+function hud(c, sc, mode, t) {
+  T(c, `◉ ${sc.year} · ${sc.title}`, 16, 30, { size: 22 });
+  if (mode === 'noai') {
+    T(c, 'SIMULATION: WITHOUT AI', W - 16, 30, { size: 20, color: COL.r, align: 'right' });
+    if (blink(t, 1.5)) O(c, W - 28 - c.measureText('SIMULATION: WITHOUT AI').width, 23, 5, { fill: COL.r });
+  } else if (mode === 'ai') {
+    T(c, 'SIMULATION: WITH AI', W - 16, 30, { size: 20, color: COL.c, align: 'right' });
+    O(c, W - 28 - c.measureText('SIMULATION: WITH AI').width, 23, 5, { fill: COL.c });
+  }
+  T(c, 'SIMULATED VISUALIZATION · NOT TO SCALE', 16, H - 7, { size: 13, color: rgba('g', .38), glow: 0 });
+}
+
+/* =========================================================
+   SCENE 1 — THE BLACK DEATH (1347)
+   ========================================================= */
+const plague = (() => {
+  const C = [['Messina',15.5,38.2],['Constantinople',28.97,41.0],['Genoa',8.9,44.4],['Venice',12.3,45.4],['Marseille',5.4,43.3],
+             ['Florence',11.25,43.77],['Barcelona',2.2,41.4],['Seville',-6,37.4],['Bordeaux',-0.58,44.8],['Paris',2.35,48.85],
+             ['London',-0.1,51.5],['Cologne',6.96,50.9],['Vienna',16.4,48.2],['Lübeck',10.7,53.9],['Bergen',5.3,60.4]];
+  const E = [[0,1],[0,2],[0,3],[0,4],[2,5],[3,5],[3,12],[4,6],[2,4],[6,7],[4,8],[4,9],[8,10],[9,10],[9,11],[11,12],[11,13],[10,14],[13,14]];
+  const px = lo => 50 + (lo + 11) / 43 * 700, py = la => 410 - (la - 35) / 27 * 340;
+  const P = C.map(([, lo, la]) => [px(lo), py(la)]);
+  const depth = C.map(() => Infinity); depth[0] = 0; const q = [0];
+  while (q.length) { const a = q.shift(); for (const [u, v] of E) { const b = u === a ? v : v === a ? u : -1; if (b >= 0 && depth[b] === Infinity) { depth[b] = depth[a] + 1; q.push(b); } } }
+  const IT = C.map((_, i) => i === 0 ? 0.6 : 0.6 + depth[i] * 1.15 + rnd(i) * 0.4);
+  const CUT = 1.6;
+  const LBL = { Genoa: [-8, -9, 'right'], Florence: [8, 16, 'left'], Marseille: [-9, 16, 'right'], Venice: [9, -8, 'left'], Barcelona: [-9, 17, 'right'] };
+
+  function draw(c, t, mode) {
+    const ai = mode === 'ai';
+    for (let lo = -10; lo <= 30; lo += 5) L(c, px(lo), 55, px(lo), 410, rgba('g', .06));
+    for (let la = 35; la <= 60; la += 5) L(c, 50, py(la), 750, py(la), rgba('g', .06));
+    T(c, 'ATLANTIC OCEAN', 62, 250, { size: 16, color: rgba('g', .28), glow: 0 });
+    T(c, 'NORTH SEA', 240, 152, { size: 16, color: rgba('g', .28), glow: 0 });
+    T(c, 'MEDITERRANEAN SEA', 440, 402, { size: 16, color: rgba('g', .28), glow: 0 });
+    const inf = i => t >= IT[i] && (!ai || IT[i] < CUT);
+    const blocked = ai && t > 1.8;
+    for (const [a0, b0] of E) {
+      let a = a0, b = b0; if (IT[b] < IT[a]) [a, b] = [b, a];
+      const [x1, y1] = P[a], [x2, y2] = P[b];
+      c.setLineDash(blocked ? [4, 6] : []);
+      L(c, x1, y1, x2, y2, blocked ? rgba('c', .35) : rgba('g', .2));
+      c.setLineDash([]);
+      if (inf(a)) {
+        let k = (t - IT[a]) / (IT[b] - IT[a]);
+        if (k < 1) {
+          let alpha = 1;
+          if (ai && IT[b] >= CUT) { k = Math.min(k, 0.4); alpha = 1 - ss(CUT, CUT + 0.8, t); }
+          if (alpha > 0.01) O(c, lerp(x1, x2, k), lerp(y1, y2, k), 2.6, { fill: rgba('r', alpha) });
+        }
+      }
+    }
+    C.forEach(([n], i) => {
+      const [x, y] = P[i], I = inf(i);
+      if (I) {
+        const rr = 6 + (((t - IT[i]) * 14) % 22);
+        O(c, x, y, rr, { stroke: rgba('r', Math.max(0, 1 - rr / 28)), w: 1.5 });
+        O(c, x, y, 5, { fill: COL.r });
+      } else O(c, x, y, 4, { fill: COL.g });
+      if (blocked && i !== 0) { c.strokeStyle = COL.c; c.lineWidth = 1.2; c.strokeRect(x - 9, y - 9, 18, 18); }
+      const [dx, dy, al] = LBL[n] || (x > 640 ? [-10, -8, 'right'] : [9, -8, 'left']);
+      T(c, n, x + dx, y + dy, { size: 15, color: I ? COL.r : rgba('g', .8), glow: 0, align: al });
+    });
+    if (ai && t > 1.1 && t < 3.2) { const r = (t - 1.1) * 480; O(c, P[0][0], P[0][1], r, { stroke: rgba('c', Math.max(0, 1 - r / 900)), w: 2 }); }
+    if (ai) infoBox(c, 556, 50, 230, ['AI ANALYSIS', 'CAUSE: Y. pestis bacteria', 'VECTOR: fleas on rats', 'ACTION: QUARANTINE PORTS'], t, 1.2);
+    if (!ai) {
+      const n = C.filter((_, i) => inf(i)).length;
+      T(c, 'ESTIMATED DEATHS: ' + fmt(n / C.length * 25e6) + (n === C.length ? '+' : ''), W - 16, 432, { size: 20, color: COL.r, align: 'right' });
+    } else if (t > 3.6) T(c, 'OUTBREAK CONTAINED · MILLIONS SAVED', W - 16, 432, { size: 20, color: COL.c, align: 'right', max: 420 });
+  }
+
+  return {
+    id: 'plague', year: 1347, title: 'THE BLACK DEATH', short: 'THE BLACK\nDEATH',
+    desc: [
+      'In 1347, ships arrived in Sicily carrying a terrible disease. In only four years, the plague killed between one third and one half of Europe\'s population.',
+      'Doctors believed that "bad air" caused it, but the real cause was a bacterium carried by fleas on rats.'
+    ],
+    dur: { noai: 8.5, ai: 6 },
+    cues: {
+      noai: [
+        [0.6, '> 1347 — Ships from the Black Sea arrive in Messina.', 'red', 'bell'],
+        ...IT.map((x, i) => i ? [x, null, null, 'bell'] : null).filter(Boolean),
+        [3.0, '> The disease travels along the trade routes…', 'red'],
+        [5.2, '> Doctors blame "bad air". Nobody suspects the rats.', 'red'],
+        [7.6, '> RESULT: 1/3 to 1/2 of Europe\'s population is lost.', 'red', 'drone']
+      ],
+      ai: [
+        [0.6, '> 1347 — Ships from the Black Sea arrive in Messina.', 'sys', 'bell'],
+        [1.2, '> AI SCAN: unusual deaths detected in Messina.', 'ai', 'beep'],
+        [1.8, '> ANALYSIS: bacterium Y. pestis · carried by fleas on rats.', 'ai', 'beep'],
+        [2.6, '> ACTION: all ports placed under quarantine.', 'ai', 'chime'],
+        [4.6, '> RESULT: outbreak contained in one city.', 'ai']
+      ]
+    },
+    sentences: [
+      ['WISH', 'We {wish} doctors [had known] the real cause of the plague.'],
+      ['IF ONLY', '{If only} AI [had tracked] the trade routes, cities ^would have closed^ their ports in time.'],
+      ['CONDITIONAL', '{If} AI [had analyzed] the symptoms, millions of people ^would have survived^.']
+    ],
+    draw
+  };
+})();
+
+/* =========================================================
+   SCENE 2 — ENIGMA (1942)
+   ========================================================= */
+const enigma = (() => {
+  const AL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const PLAIN = ('UBOOTGRUPPEXNORDXPOSITIONXFUENFZWEINORDXDREIFUENFWESTXANGRIFFXNULLSECHSNULLNULL' + 'X'.repeat(80)).slice(0, 80);
+  const UB = [[578, 214], [628, 252], [670, 206]];
+  const HIT = [[0, 0, 572], [2, 1, 612], [5, 1, 642], [7, 2, 664]];
+  const shipX = (i, t) => Math.min(745, 430 + t * 34 - Math.floor(i / 4) * 22);
+  const tHit = ([i, , thr]) => (thr - 430 + Math.floor(i / 4) * 22) / 34;
+
+  function ship(c, x, y, col) {
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x + 8, y); c.lineTo(x + 4, y + 3); c.lineTo(x - 7, y + 3); c.lineTo(x - 8, y - 1); c.lineTo(x + 4, y - 1); c.closePath(); c.fill();
+    c.fillRect(x - 2, y - 5, 3, 4);
+  }
+  function sub(c, x, y, col) {
+    c.fillStyle = col; c.beginPath(); c.ellipse(x, y, 11, 3, 0, 0, Math.PI * 2); c.fill(); c.fillRect(x - 2, y - 7, 4, 5);
+  }
+
+  function draw(c, t, mode) {
+    const ai = mode === 'ai';
+    const p = ai ? ss(1, 3.4, t) : 0, solvedAll = p >= 1;
+    T(c, '4-ROTOR NAVAL ENIGMA (M4)', 36, 66, { size: 19, color: COL.a });
+    for (let k = 0; k < 4; k++) {
+      const x = 72 + k * 86, y = 114;
+      O(c, x, y, 32, { stroke: rgba('g', .6), w: 2 }); O(c, x, y, 24, { stroke: rgba('g', .2) });
+      const spin = solvedAll ? 0 : t * (2 + k * 1.7);
+      for (let j = 0; j < 12; j++) { const a = spin + j * Math.PI / 6; L(c, x + Math.cos(a) * 26, y + Math.sin(a) * 26, x + Math.cos(a) * 32, y + Math.sin(a) * 32, rgba('g', .5)); }
+      const ch = solvedAll ? 'QBRD'[k] : AL[Math.floor(t * (6 + k * 3) + k * 7) % 26];
+      T(c, ch, x, y + 9, { size: 30, color: solvedAll ? COL.c : COL.w, align: 'center' });
+      T(c, ['ROTOR β', 'ROTOR IV', 'ROTOR II', 'ROTOR I'][k], x, y + 50, { size: 14, color: rgba('g', .55), align: 'center', glow: 0 });
+    }
+    T(c, `DECRYPTION: ${Math.round(p * 100)}%`, 36, 196, { size: 19, color: ai ? COL.c : COL.r });
+    c.strokeStyle = rgba(ai ? 'c' : 'r', .7); c.strokeRect(215, 184, 150, 12);
+    c.fillStyle = rgba(ai ? 'c' : 'r', .6); c.fillRect(217, 186, 146 * p, 8);
+    for (let i = 0; i < 80; i++) {
+      const col = i % 20, row = Math.floor(i / 20), x = 44 + col * 16, y = 232 + row * 28;
+      const solved = ai && rnd(i + 7) < p;
+      const ch = solved ? PLAIN[i] : AL[Math.floor(rnd(i * 31 + Math.floor(t * 14)) * 26)];
+      T(c, ch, x, y, { size: 21, color: solved ? COL.c : rgba('a', .85), align: 'center', glow: solved ? 6 : 0 });
+    }
+    if (ai && solvedAll) {
+      T(c, 'TRANSLATION:', 36, 358, { size: 17, color: COL.c });
+      T(c, 'U-BOAT GROUP NORTH · POSITION 52N 35W', 36, 382, { size: 19, color: COL.w, max: 345 });
+      T(c, 'ATTACK AT 06:00', 36, 404, { size: 19, color: COL.w });
+    } else if (ai) T(c, 'AI: TESTING BILLIONS OF KEYS PER SECOND…', 36, 372, { size: 18, color: COL.c, max: 345 });
+    else if (blink(t, 2)) T(c, 'KEY: UNKNOWN — MESSAGES UNREADABLE', 36, 372, { size: 19, color: COL.r, max: 345 });
+
+    const mx = 395, my = 52, mw = 390, mh = 380;
+    c.strokeStyle = rgba('g', .35); c.lineWidth = 1; c.strokeRect(mx, my, mw, mh);
+    c.fillStyle = rgba('g', .12); c.fillRect(mx, my, 26, mh); c.fillRect(mx + mw - 26, my, 26, mh);
+    T(c, 'N. AMERICA', mx + 30, my + 18, { size: 14, color: rgba('g', .7), glow: 0 });
+    T(c, 'BRITAIN', mx + mw - 30, my + 18, { size: 14, color: rgba('g', .7), align: 'right', glow: 0 });
+    T(c, 'NORTH ATLANTIC', mx + mw / 2, my + mh - 12, { size: 16, color: rgba('g', .3), align: 'center', glow: 0 });
+    for (let j = 0; j < 6; j++) {
+      const y0 = my + 55 + j * 55; c.strokeStyle = rgba('g', .07); c.lineWidth = 1; c.beginPath();
+      for (let x = mx + 30; x < mx + mw - 30; x += 6) { const yy = y0 + Math.sin(x * 0.05 + t * 1.5 + j) * 3; x === mx + 30 ? c.moveTo(x, yy) : c.lineTo(x, yy); }
+      c.stroke();
+    }
+    const reveal = ai ? ss(3.2, 3.8, t) : 0;
+    UB.forEach(([x, y]) => {
+      sub(c, x, y, ai ? rgba('c', .25 + .75 * reveal) : rgba('r', .35));
+      if (reveal > 0) { O(c, x, y, 18 + Math.sin(t * 4) * 2, { stroke: rgba('c', reveal), w: 1.5 }); T(c, 'U-BOAT', x, y - 22, { size: 13, color: rgba('c', reveal), align: 'center', glow: 0 }); }
+    });
+    let lost = 0;
+    for (let i = 0; i < 8; i++) {
+      const h = !ai && HIT.find(hh => hh[0] === i);
+      const th = h ? tHit(h) : Infinity;
+      const x = shipX(i, Math.min(t, th));
+      let y = 230 + ((i % 4) - 1.5) * 18;
+      if (ai) y -= ss(3.4, 4.4, t) * 115 * Math.sin(Math.PI * clamp((x - 470) / 270));
+      let col = COL.g;
+      if (h) {
+        const [ux, uy] = UB[h[1]];
+        if (t > th - 0.7 && t < th) { const k = (t - th + 0.7) / 0.7; c.setLineDash([3, 3]); L(c, ux, uy, lerp(ux, x, k), lerp(uy, y, k), COL.r, 1.5); c.setLineDash([]); }
+        if (t >= th) {
+          lost++; const age = t - th;
+          O(c, x, y, 4 + age * 25, { stroke: rgba('r', Math.max(0, 1 - age)), w: 2 });
+          col = rgba('r', Math.max(0, 1 - age / 1.8));
+        }
+      }
+      ship(c, x, y, ai && x >= 745 ? COL.c : col);
+    }
+    if (!ai) T(c, `SHIPS LOST: ${lost} / 8`, mx + mw / 2, my + mh - 36, { size: 20, color: COL.r, align: 'center' });
+    else if (t > 8.9) T(c, 'CONVOY ARRIVED: 8 / 8 SHIPS SAFE', mx + mw / 2, my + mh - 36, { size: 20, color: COL.c, align: 'center', max: 320 });
+  }
+
+  const ticks = (a, b, step) => { const r = []; for (let x = a; x < b; x += step) r.push([x, null, null, 'tick']); return r; };
+  return {
+    id: 'enigma', year: 1942, title: 'ENIGMA', short: 'ENIGMA\n& TURING',
+    desc: [
+      'During World War II, the German navy used the Enigma machine to send secret messages to its submarines. Alan Turing and his team at Bletchley Park built a machine called the Bombe to break the code.',
+      'But in 1942, Germany added a fourth rotor, and for most of that year the Allies could not read the messages while submarines sank hundreds of ships.'
+    ],
+    dur: { noai: 9.5, ai: 9.8 },
+    cues: {
+      noai: [
+        ...ticks(0.2, 3, 0.13),
+        [0.4, '> 1942 — Germany adds a fourth rotor to the naval Enigma.', 'red', 'beep'],
+        [2.2, '> Bletchley Park cannot read the new messages.', 'red'],
+        [3.4, '> A convoy leaves North America for Britain…', 'red'],
+        ...HIT.map(h => [tHit(h), null, null, 'thud']),
+        [tHit(HIT[0]) + 0.1, '> TORPEDO! A ship is hit.', 'red'],
+        [8.8, '> RESULT: hundreds of Allied ships were lost that year.', 'red', 'drone']
+      ],
+      ai: [
+        ...ticks(0.9, 3.4, 0.06),
+        [0.4, '> 1942 — Germany adds a fourth rotor to the naval Enigma.', 'sys', 'beep'],
+        [1.0, '> AI: analyzing thousands of intercepted messages per second…', 'ai'],
+        [3.4, '> KEY FOUND. Message: U-boat group at 52N 35W, attack at 06:00.', 'ai', 'chime'],
+        [4.2, '> ACTION: convoy re-routed north, away from the submarines.', 'ai', 'beep'],
+        [9.0, '> RESULT: 8 / 8 ships arrived safely.', 'ai', 'chime']
+      ]
+    },
+    sentences: [
+      ['WISH', 'Turing probably {wished} he [had had] a faster machine.'],
+      ['IF ONLY', '{If only} Turing [had had] a modern AI, he ^would have broken^ the new code in hours, not months.'],
+      ['CONDITIONAL', '{If} the Allies [had decoded] the messages earlier, thousands of sailors ^would have survived^.']
+    ],
+    draw
+  };
+})();
+
+/* =========================================================
+   SCENE 3 — THE GREAT CHINESE FAMINE (1959)
+   ========================================================= */
+const famine = (() => {
+  const PR = ['HENAN', 'ANHUI', 'SICHUAN', 'GANSU', 'SHANDONG', 'GUIZHOU'];
+  const REP = [3.1, 2.8, 3.4, 2.6, 3.0, 2.7], REAL = [1.2, 1.1, 1.5, 0.9, 1.3, 1.0];
+  const B = 380, S = 76, BW = 48, bx = i => 80 + i * 72;
+  const VIL = [[582, 372], [620, 406], [658, 372], [696, 406], [734, 372], [772, 406]];
+  function house(c, x, y, col) {
+    c.strokeStyle = col; c.lineWidth = 1.5; c.strokeRect(x - 9, y - 8, 18, 14);
+    c.beginPath(); c.moveTo(x - 12, y - 8); c.lineTo(x, y - 18); c.lineTo(x + 12, y - 8); c.stroke();
+  }
+  function draw(c, t, mode) {
+    const ai = mode === 'ai';
+    T(c, 'HARVEST REPORTS BY PROVINCE (SIMULATED DATA)', 70, 70, { size: 16, color: rgba('g', .7), glow: 0 });
+    L(c, 70, B, 520, B, rgba('g', .5)); L(c, 70, B, 70, 92, rgba('g', .5));
+    for (let v = 1; v <= 3; v++) { const y = B - v * S; L(c, 70, y, 520, y, rgba('g', .08)); T(c, String(v), 62, y + 5, { size: 14, color: rgba('g', .5), align: 'right', glow: 0 }); }
+    T(c, 'Mt', 62, 96, { size: 14, color: rgba('g', .5), align: 'right', glow: 0 });
+    const scanX = ai ? lerp(70, 520, clamp((t - 2.2) / 1.4)) : -1;
+    PR.forEach((n, i) => {
+      const x = bx(i), g = ss(0.3 + i * 0.15, 1.5 + i * 0.15, t), h = REP[i] * S * g;
+      c.fillStyle = rgba('g', .45); c.fillRect(x, B - h, BW, h);
+      c.strokeStyle = COL.g; c.lineWidth = 1; c.strokeRect(x, B - h, BW, h);
+      T(c, n, x + BW / 2, B + 18, { size: 14, color: rgba('g', .8), align: 'center', glow: 0 });
+      if (!ai && t > 2.5 + i * 0.15) stamp(c, 'APPROVED', x + BW / 2, B - h - 14, COL.g, -0.2, 15);
+      if (ai && scanX > x + BW / 2) {
+        const rh = REAL[i] * S;
+        c.fillStyle = rgba('r', .35); c.fillRect(x, B - h, BW, h - rh);
+        c.fillStyle = rgba('c', .5); c.fillRect(x, B - rh, BW, rh);
+        c.setLineDash([4, 3]); L(c, x - 4, B - rh, x + BW + 4, B - rh, COL.c, 1.5); c.setLineDash([]);
+        T(c, '+' + Math.round((REP[i] / REAL[i] - 1) * 100) + '%', x + BW / 2, B - h - 8, { size: 17, color: COL.r, align: 'center' });
+      }
+    });
+    if (ai && t > 2.2 && t < 3.65) L(c, scanX, 90, scanX, B, COL.c, 2);
+    if (ai && t > 3.8) stamp(c, 'FALSE DATA', 300, 205, COL.r, -0.15, 40);
+
+    const sx = 600, sy = 112, sw = 80, sh = 150;
+    const lvl = ai ? 1 - 0.45 * ss(5, 7.5, t) : 1 - ss(3, 7, t);
+    c.strokeStyle = COL.g; c.lineWidth = 1.5; c.strokeRect(sx, sy, sw, sh);
+    c.beginPath(); c.arc(sx + sw / 2, sy, sw / 2, Math.PI, 0); c.stroke();
+    c.fillStyle = rgba('a', .55); c.fillRect(sx + 3, sy + sh - 3 - (sh - 6) * lvl, sw - 6, (sh - 6) * lvl);
+    T(c, Math.round(lvl * 100) + '%', sx + sw / 2, sy + sh / 2 + 8, { size: 24, color: COL.w, align: 'center' });
+    T(c, 'STATE GRANARY', sx + sw / 2, sy + sh + 20, { size: 15, color: rgba('g', .8), align: 'center', glow: 0 });
+    if (!ai && t > 3 && t < 7.2) {
+      T(c, 'STATE QUOTA & EXPORTS →', 784, 82, { size: 15, color: COL.a, align: 'right' });
+      for (let k = 0; k < 14; k++) { const ph = (t * 0.9 + k / 14) % 1; O(c, lerp(sx + sw / 2, 790, ph), lerp(sy - 40, 70, ph) + Math.sin(ph * 8 + k) * 6, 2, { fill: COL.a }); }
+    }
+    if (ai && t > 5 && t < 8.5) {
+      for (let k = 0; k < 18; k++) { const v = VIL[k % 6], ph = (t * 0.8 + k / 18) % 1; O(c, lerp(sx + sw / 2, v[0], ph), lerp(sy + sh, v[1] - 12, ph), 2, { fill: COL.a }); }
+    }
+    VIL.forEach(([x, y], i) => {
+      let col = rgba('g', .8);
+      if (!ai && t > 5.5 + i * 0.35) col = rgba('r', .45 + .55 * Math.abs(Math.sin(t * 2 + i)));
+      if (ai && t > 5.6 + i * 0.3) col = COL.c;
+      house(c, x, y, col);
+    });
+    T(c, 'VILLAGES', 677, 348, { size: 14, color: rgba('g', .55), align: 'center', glow: 0 });
+    if (!ai && t > 7.2) T(c, 'TENS OF MILLIONS DIED', 680, 318, { size: 20, color: COL.r, align: 'center', max: 220 });
+    if (ai && t > 7.6) T(c, 'VILLAGES FED · NO FAMINE', 680, 318, { size: 20, color: COL.c, align: 'center', max: 220 });
+  }
+  return {
+    id: 'famine', year: 1959, title: 'THE GREAT CHINESE FAMINE', short: 'GREAT CHINESE\nFAMINE',
+    desc: [
+      'Between 1959 and 1961, China suffered one of the worst famines in history. During the Great Leap Forward, local officials reported false, extremely high harvests.',
+      'The government took grain based on these numbers, and tens of millions of people died of hunger.'
+    ],
+    dur: { noai: 8.6, ai: 8.6 },
+    cues: {
+      noai: [
+        [0.4, '> 1959 — Local officials report record harvests.', 'red', 'beep'],
+        [2.6, '> Reports approved. Grain is collected for the state.', 'red', 'beep'],
+        [5.4, '> The villages are left without food.', 'red', 'drone'],
+        [7.6, '> RESULT: tens of millions die of hunger (1959–1961).', 'red']
+      ],
+      ai: [
+        [0.4, '> 1959 — Local officials report record harvests.', 'sys', 'beep'],
+        [2.2, '> AI: cross-checking reports with weather, land and market data…', 'ai'],
+        [3.8, '> ANOMALY: the reported harvests are 2–3x higher than possible.', 'ai', 'warn'],
+        [5.0, '> ACTION: grain quotas cancelled. Food sent to the villages.', 'ai', 'chime'],
+        [7.8, '> RESULT: the famine is avoided.', 'ai']
+      ]
+    },
+    sentences: [
+      ['WISH', 'We {wish} the government [had checked] the real harvest numbers.'],
+      ['IF ONLY', '{If only} AI [had analyzed] the reports, it ^would have detected^ the false data immediately.'],
+      ['CONDITIONAL', '{If} the leaders [had received] accurate information, they ^would have sent^ food to the villages.']
+    ],
+    draw
+  };
+})();
+
+/* =========================================================
+   SCENE 4 — MEXICO CITY EARTHQUAKE (1985)
+   ========================================================= */
+const quake = (() => {
+  const E = [150, 352], CC = [640, 215], SENS = [196, 330];
+  const DIST = Math.hypot(CC[0] - E[0], CC[1] - E[1]), ARR = 7, SPEED = DIST / (ARR - 1);
+  const BASE = 262, BH = [60, 92, 46, 112, 70, 98, 52, 82], COLL = [1, 3, 5];
+  const PEOPLE = Array.from({ length: 28 }, (_, i) => {
+    const b = i % 8;
+    return { b, ox: 3 + rnd(i) * 10, oy: 6 + rnd(i + 50) * (BH[b] - 12), tx: 742 + rnd(i + 90) * 40, ty: 198 + rnd(i + 130) * 56, d: rnd(i + 170) * 1.2 };
+  });
+  const shake = t => t > ARR ? ss(ARR, ARR + 0.4, t) * (1 - ss(10, 12, t)) : 0;
+  const coll = (j, t) => { const ci = COLL.indexOf(j); return ci < 0 ? 0 : ss(8.2 + ci * 0.3, 8.9 + ci * 0.3, t); };
+
+  function draw(c, t, mode) {
+    const ai = mode === 'ai';
+    const coast = [[0, 268], [60, 298], [120, 336], [160, 362], [240, 404], [330, 450]];
+    c.fillStyle = rgba('c', .06); c.beginPath(); coast.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.lineTo(0, 450); c.closePath(); c.fill();
+    c.strokeStyle = rgba('g', .6); c.lineWidth = 1.5; c.beginPath(); coast.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+    T(c, 'PACIFIC OCEAN', 18, 400, { size: 16, color: rgba('c', .45), glow: 0 });
+
+    c.setLineDash([5, 6]); L(c, E[0], E[1], CC[0], CC[1], rgba('g', .35)); c.setLineDash([]);
+    T(c, '≈ 400 km', (E[0] + CC[0]) / 2, (E[1] + CC[1]) / 2 - 12, { size: 17, color: rgba('g', .75), align: 'center', glow: 0 });
+
+    if (t > 1) for (let k = 0; k < 4; k++) {
+      const r = (t - 1) * SPEED - k * 38;
+      if (r > 0) O(c, E[0], E[1], r, { stroke: rgba(k === 0 ? 'a' : 'r', Math.max(0, 0.8 - r / 950)), w: k === 0 ? 2 : 1.5 });
+    }
+    O(c, E[0], E[1], 6, { fill: COL.r });
+    T(c, 'EPICENTER · M8.1', E[0] + 12, E[1] + 20, { size: 16, color: COL.r });
+    T(c, 'MICHOACÁN COAST', E[0] + 12, E[1] + 38, { size: 14, color: rgba('g', .6), glow: 0 });
+
+    T(c, 'MEXICO CITY', 640, 132, { size: 20, align: 'center' });
+    L(c, 545, BASE, 792, BASE, rgba('g', .6), 1.5);
+    const I = shake(t);
+    BH.forEach((h, j) => {
+      const x = 560 + j * 20 + (rnd(j * 7 + Math.floor(t * 30)) - 0.5) * 10 * I;
+      const cp = coll(j, t), hh = h * (1 - cp * 0.82), broken = cp > 0.3;
+      c.fillStyle = rgba(broken ? 'r' : 'g', .14); c.fillRect(x, BASE - hh, 16, hh);
+      c.strokeStyle = broken ? COL.r : COL.g; c.lineWidth = 1; c.strokeRect(x, BASE - hh, 16, hh);
+      if (!broken) for (let wy = BASE - hh + 6; wy < BASE - 6; wy += 10) { c.fillStyle = rgba('a', .5); c.fillRect(x + 4, wy, 3, 3); c.fillRect(x + 9, wy, 3, 3); }
+      if (cp > 0 && cp < 1) for (let k = 0; k < 6; k++) O(c, x + 8 + (rnd(k + j * 9) - 0.5) * 30 * cp, BASE - hh - rnd(k + j) * 30 * cp, 3 + rnd(k) * 4, { fill: rgba('w', .25 * (1 - cp)) });
+    });
+    if (ai && t > 2.4) { c.setLineDash([3, 3]); c.strokeStyle = COL.c; c.lineWidth = 1; c.strokeRect(734, 188, 54, 72); c.setLineDash([]); T(c, 'SAFE ZONE', 761, 182, { size: 13, color: COL.c, align: 'center', glow: 0 }); }
+    PEOPLE.forEach(p => {
+      const bxp = 560 + p.b * 20 + p.ox; let x = bxp, y = BASE - p.oy, col = COL.w;
+      if (ai) { const k = ss(2.6 + p.d, 5.2 + p.d, t); x = lerp(bxp, p.tx, k); y = lerp(BASE - p.oy, p.ty, k); if (k >= 1) col = COL.c; }
+      else { const cp = coll(p.b, t); if (cp > 0.5) { y = BASE - 3 - rnd(p.ox) * 6; col = COL.r; } }
+      O(c, x, y, 1.8, { fill: col });
+    });
+
+    if (ai) {
+      c.fillStyle = COL.c; c.beginPath(); c.moveTo(SENS[0], SENS[1] - 8); c.lineTo(SENS[0] + 7, SENS[1] + 5); c.lineTo(SENS[0] - 7, SENS[1] + 5); c.closePath(); c.fill();
+      T(c, 'AI SENSOR', SENS[0] + 10, SENS[1] - 6, { size: 14, color: COL.c, glow: 0 });
+      if (t > 1.3 && t < 1.6) O(c, SENS[0], SENS[1], (t - 1.3) * 120, { stroke: COL.c, w: 2 });
+      if (t > 1.3 && t < 1.9) { const k = (t - 1.3) / 0.6; O(c, lerp(SENS[0], CC[0], k), lerp(SENS[1], CC[1], k), 4, { fill: COL.c }); }
+      if (t > 1.9 && t < ARR + 0.6) {
+        const secs = Math.max(0, Math.ceil((ARR - t) / (ARR - 1.9) * 60));
+        T(c, `SHAKING IN: ${secs} s`, 640, 74, { size: 22, color: COL.c, align: 'center' });
+        if (blink(t, 3)) T(c, '⚠ SEISMIC ALERT ⚠', 640, 102, { size: 24, color: COL.a, align: 'center' });
+      }
+    }
+    const sec = 47 + Math.max(0, Math.floor((t - 1) * 10));
+    T(c, `07:${pad(17 + Math.floor(sec / 60))}:${pad(sec % 60)} a.m.`, 16, 58, { size: 20, color: COL.a });
+
+    const gx = 440, gy = 336, gw = 344, gh = 92, mid = gy + gh / 2 + 6;
+    c.fillStyle = 'rgba(0,10,4,.85)'; c.fillRect(gx, gy, gw, gh);
+    c.strokeStyle = rgba('g', .35); c.lineWidth = 1; c.strokeRect(gx, gy, gw, gh);
+    T(c, 'SEISMOGRAPH · MEXICO CITY', gx + 8, gy + 16, { size: 14, color: rgba('g', .7), glow: 0 });
+    c.strokeStyle = COL.g; c.lineWidth = 1.2; c.beginPath();
+    for (let x = 0; x <= gw - 8; x += 2) {
+      const tt = t - (gw - 8 - x) / 60, A = shake(tt) * 34 + 1.2;
+      const y = mid + Math.sin(tt * 61) * Math.sin(tt * 23 + 1) * A;
+      x ? c.lineTo(gx + 4 + x, y) : c.moveTo(gx + 4, y);
+    }
+    c.stroke();
+    if (!ai && t > 10) T(c, 'HUNDREDS OF BUILDINGS COLLAPSED', 612, 316, { size: 19, color: COL.r, align: 'center', max: 340 });
+    if (ai && t > 10) T(c, 'PEOPLE EVACUATED IN TIME', 612, 316, { size: 19, color: COL.c, align: 'center' });
+  }
+  const shakeScreen = () => { const s = document.getElementById('screen'); s.classList.add('shake'); setTimeout(() => s.classList.remove('shake'), 3200); };
+  return {
+    id: 'quake', year: 1985, title: 'MEXICO CITY EARTHQUAKE', short: 'MEXICO CITY\nEARTHQUAKE',
+    desc: [
+      'On September 19, 1985, at 7:17 a.m., an 8.1 magnitude earthquake hit Mexico. The epicenter was on the coast of Michoacán, almost 400 km away, but the soft ground of the old lake made the shaking much stronger in Mexico City.',
+      'Hundreds of buildings collapsed and thousands of people died.'
+    ],
+    dur: { noai: 11, ai: 11 },
+    cues: {
+      noai: [
+        [0.4, '> September 19, 1985 — 07:17 a.m.', 'red'],
+        [1.0, '> Magnitude 8.1 earthquake on the Michoacán coast.', 'red', 'rumbleLow'],
+        [3.8, '> No warning reaches Mexico City. People start their day.', 'red'],
+        [ARR, '> The waves arrive. The soft lake soil amplifies the shaking!', 'red', 'rumble', shakeScreen],
+        [8.3, null, null, 'thud'], [8.6, null, null, 'thud'], [8.9, null, null, 'thud'],
+        [10.2, '> RESULT: hundreds of buildings collapse. Thousands die.', 'red', 'drone']
+      ],
+      ai: [
+        [0.4, '> September 19, 1985 — 07:17 a.m.', 'sys'],
+        [1.0, '> Magnitude 8.1 earthquake on the Michoacán coast.', 'sys', 'rumbleLow'],
+        [1.3, '> AI SENSOR: first seismic wave detected on the coast.', 'ai', 'beep'],
+        [1.9, '> PREDICTION: strong shaking in Mexico City in 60 seconds.', 'ai', 'siren'],
+        [2.6, '> ALERT SENT to radios, phones and street speakers.', 'ai'],
+        [ARR, '> The waves arrive… but the buildings are empty.', 'ai', 'rumble', shakeScreen],
+        [8.3, null, null, 'thud'], [8.6, null, null, 'thud'], [8.9, null, null, 'thud'],
+        [10.2, '> RESULT: people evacuated before the shaking.', 'ai', 'chime']
+      ]
+    },
+    sentences: [
+      ['WISH', 'Many families {wish} they [had received] a warning that morning.'],
+      ['IF ONLY', '{If only} AI [had detected] the waves at the coast, people ^would have had^ more than a minute to escape.'],
+      ['CONDITIONAL', '{If} engineers [had used] AI to study the soil, they ^would have built^ stronger buildings.']
+    ],
+    draw
+  };
+})();
+
+/* =========================================================
+   SCENE 5 — CHERNOBYL (1986)
+   ========================================================= */
+const cherno = (() => {
+  const CC = [190, 258], STEP = 13, EXP = 6.3;
+  const cells = [];
+  for (let iy = -10; iy <= 10; iy++) for (let ix = -10; ix <= 10; ix++) if (ix * ix + iy * iy <= 100) cells.push({ ix, iy, rod: (ix + iy) % 3 === 0 && ix % 2 === 0 });
+  let ri = 0; cells.forEach(c => { if (c.rod) c.r = ri++; });
+  const NR = ri;
+  function P(t, ai) {
+    if (ai && t >= 3.2) return lerp(0.0625, 0.003, ss(4, 7, t));
+    if (t < 1.5) return lerp(0.5, 0.02, ss(0, 1.5, t));
+    if (t < 3) return lerp(0.02, 0.0625, ss(1.5, 3, t));
+    if (t < 5.4) return 0.0625 + 0.004 * Math.sin(t * 5);
+    return 0.0625 + (Math.exp((t - 5.4) * 5) - 1) * 0.015;
+  }
+  function rods(t, ai) {
+    if (ai && t > 4) return Math.round(lerp(8, 211, ss(4, 6.5, t)));
+    return Math.round(lerp(30, 8, ss(1.5, 3, t)));
+  }
+  function draw(c, t, mode) {
+    const ai = mode === 'ai', dead = !ai && t >= EXP, p = dead ? 0 : P(t, ai);
+    const s = 4 + Math.floor(Math.min(t, 12) * 6);
+    T(c, `01:${pad(23 + Math.floor(s / 60))}:${pad(s % 60)} a.m.`, 16, 58, { size: 20, color: COL.a });
+    T(c, 'REACTOR 4 · RBMK-1000', CC[0], 108, { size: 17, color: rgba('g', .75), align: 'center', glow: 0 });
+    if (!dead) {
+      const nIn = rods(t, ai) / 211 * NR;
+      cells.forEach((cl, i) => {
+        const x = CC[0] + cl.ix * STEP, y = CC[1] + cl.iy * STEP;
+        if (cl.rod) {
+          const ins = cl.r < nIn;
+          c.fillStyle = ins ? (ai && t > 4 ? COL.c : '#bfe') : '#0a1a10'; c.fillRect(x - 4, y - 4, 8, 8);
+          c.strokeStyle = rgba('g', .45); c.lineWidth = 1; c.strokeRect(x - 4, y - 4, 8, 8);
+        } else {
+          const heat = clamp(p / 0.9 * (0.75 + 0.5 * rnd(i)) + 0.04 * Math.sin(t * 3 + i));
+          c.fillStyle = heat < 0.35 ? rgba('g', .18 + heat) : heat < 0.7 ? rgba('a', .4 + heat * .5) : rgba('r', .6 + heat * .4);
+          c.fillRect(x - 5, y - 5, 10, 10);
+        }
+      });
+      O(c, CC[0], CC[1], 142, { stroke: rgba('g', .5), w: 2 });
+    } else {
+      const age = t - EXP;
+      const g = c.createRadialGradient(CC[0], CC[1], 5, CC[0], CC[1], 170);
+      g.addColorStop(0, 'rgba(255,120,40,.9)'); g.addColorStop(0.4, 'rgba(255,59,59,.35)'); g.addColorStop(1, 'rgba(255,59,59,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(CC[0], CC[1], 170, 0, Math.PI * 2); c.fill();
+      for (let k = 0; k < 70; k++) {
+        const a = rnd(k) * Math.PI * 2, d = (age * 45 * (0.4 + rnd(k + 3)) + rnd(k + 5) * 60) % 240;
+        O(c, CC[0] + Math.cos(a) * d, CC[1] + Math.sin(a) * d, 1.8, { fill: rgba('a', Math.max(0, 1 - d / 240)) });
+      }
+      if (blink(t, 2)) T(c, 'REACTOR 4 DESTROYED', CC[0], CC[1] + 8, { size: 28, color: COL.w, align: 'center' });
+    }
+    // gauge
+    const gx = 600, gy = 200, gr = 92;
+    c.lineWidth = 3; c.strokeStyle = rgba('g', .25); c.beginPath(); c.arc(gx, gy, gr, Math.PI, 2 * Math.PI); c.stroke();
+    [[0, .6, 'g'], [.6, .83, 'a'], [.83, 1, 'r']].forEach(([a, b, k]) => { c.lineWidth = 6; c.strokeStyle = rgba(k, .6); c.beginPath(); c.arc(gx, gy, gr - 9, Math.PI + a * Math.PI, Math.PI + b * Math.PI); c.stroke(); });
+    T(c, '0', gx - gr - 4, gy + 16, { size: 14, color: rgba('g', .6), align: 'center', glow: 0 });
+    T(c, 'MAX', gx + gr + 6, gy + 16, { size: 14, color: rgba('r', .8), align: 'center', glow: 0 });
+    if (dead) {
+      for (let k = 0; k < 120; k++) { const a = Math.PI + rnd(k + Math.floor(t * 20)) * Math.PI, d = rnd(k * 3 + Math.floor(t * 20)) * gr; c.fillStyle = rgba('w', .5); c.fillRect(gx + Math.cos(a) * d, gy + Math.sin(a) * d, 2, 2); }
+      T(c, 'NO SIGNAL', gx, gy - 20, { size: 26, color: COL.r, align: 'center' });
+    } else {
+      const f = clamp(p / 1.2), a = Math.PI + f * Math.PI;
+      const nc = f > .83 ? COL.r : f > .6 ? COL.a : (ai && t > 4 ? COL.c : COL.g);
+      L(c, gx, gy, gx + Math.cos(a) * (gr - 16), gy + Math.sin(a) * (gr - 16), nc, 3); O(c, gx, gy, 5, { fill: nc });
+    }
+    let pt, pc = COL.g;
+    if (dead) { pt = 'POWER: ---'; pc = COL.r; }
+    else if (p > 1.2) { pt = 'POWER: > 30,000 MW'; pc = blink(t, 6) ? COL.r : COL.w; }
+    else { pt = `POWER: ${fmt(p * 3200)} MW`; pc = p > .6 ? COL.r : (ai && t > 4 ? COL.c : COL.g); }
+    T(c, pt, gx, gy + 30, { size: 23, color: pc, align: 'center' });
+    const rn = rods(t, ai);
+    T(c, `CONTROL RODS INSERTED: ${rn} / 211`, gx, gy + 56, { size: 17, color: rn < 15 ? COL.r : (ai ? COL.c : COL.g), align: 'center' });
+    T(c, '(MINIMUM SAFE: 15)', gx, gy + 75, { size: 14, color: rgba('g', .6), align: 'center', glow: 0 });
+    // graph
+    const x0 = 420, x1 = 780, y0 = 300, y1 = 418;
+    c.strokeStyle = rgba('g', .35); c.lineWidth = 1; c.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    T(c, 'POWER HISTORY', x0 + 6, y0 + 16, { size: 14, color: rgba('g', .65), glow: 0 });
+    c.strokeStyle = ai ? COL.c : COL.a; c.lineWidth = 1.6; c.beginPath();
+    const tEnd = Math.min(t, dead ? EXP : 10);
+    for (let tt = 0; tt <= tEnd; tt += 0.04) { const x = x0 + tt / 10 * (x1 - x0), y = y1 - 4 - clamp(P(tt, ai) / 1.3) * (y1 - y0 - 24); tt ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+    // status
+    let st, sc = COL.g;
+    if (!ai) {
+      if (t < 4) st = 'STATUS: SAFETY TEST IN PROGRESS';
+      else if (t < 5.4) { st = 'STATUS: SAFETY SYSTEMS SWITCHED OFF'; sc = COL.a; }
+      else if (t < EXP) { st = 'STATUS: POWER SURGE!'; sc = COL.r; }
+      else { st = 'STATUS: EXPLOSION · RADIATION RELEASED'; sc = COL.r; }
+    } else {
+      if (t < 3.2) st = 'STATUS: SAFETY TEST IN PROGRESS';
+      else if (t < 4) { st = blink(t, 4) ? '⚠ AI WARNING: REACTOR UNSTABLE' : ''; sc = COL.a; }
+      else { st = 'AI: TEST ABORTED · SAFE SHUTDOWN'; sc = COL.c; }
+    }
+    T(c, st, CC[0], 424, { size: 18, color: sc, align: 'center', max: 370 });
+    if (!ai && t > 5.4 && t < EXP) { c.fillStyle = rgba('r', 0.08 + 0.08 * Math.sin(t * 14)); c.fillRect(0, 0, W, H); }
+    if (dead && t < EXP + 1.3) { c.fillStyle = `rgba(255,255,240,${1 - (t - EXP) / 1.3})`; c.fillRect(0, 0, W, H); }
+  }
+  function onFrame(t, mode) {
+    if (mode === 'brief') return;
+    const ai = mode === 'ai';
+    if ((!ai && t >= EXP) || t > (ai ? 8.5 : 10.5)) { AudioFX.humStop(); return; }
+    AudioFX.humStart(); AudioFX.humSet(48 + Math.min(P(t, ai), 1.4) * 260);
+  }
+  const shakeScreen = () => { const s = document.getElementById('screen'); s.classList.add('shake'); setTimeout(() => s.classList.remove('shake'), 1600); };
+  return {
+    id: 'cherno', year: 1986, title: 'CHERNOBYL', short: 'CHERNOBYL',
+    desc: [
+      'On April 26, 1986, workers at the Chernobyl nuclear plant in the Soviet Union ran a safety test on Reactor 4 during the night. They broke several safety rules, and the reactor had a dangerous design flaw.',
+      'The reactor exploded and sent radiation across Europe. The nearby city of Pripyat was evacuated, and it is still empty today.'
+    ],
+    dur: { noai: 9.5, ai: 8 },
+    cues: {
+      noai: [
+        [0.3, '> April 26, 1986 — 01:23 a.m. A safety test begins on Reactor 4.', 'red', 'beep'],
+        [1.5, '> Power falls too low. Operators remove control rods to raise it.', 'red'],
+        [4.0, '> Safety systems are switched off. The test continues.', 'red', 'warn'],
+        [5.5, '> Power is rising out of control!', 'red', 'alarm'],
+        [6.0, '> AZ-5: emergency shutdown pressed… too late.', 'red'],
+        [EXP, null, null, 'boom', shakeScreen],
+        [7.6, '> RESULT: Reactor 4 explodes. Radiation spreads across Europe.', 'red', 'drone']
+      ],
+      ai: [
+        [0.3, '> April 26, 1986 — 01:23 a.m. A safety test begins on Reactor 4.', 'sys', 'beep'],
+        [1.5, '> Power falls too low. Operators remove control rods to raise it.', 'sys'],
+        [3.2, '> AI WARNING: only 8 control rods inserted. Minimum safe: 15.', 'ai', 'warn'],
+        [4.0, '> ACTION: test aborted. Control rods inserted slowly.', 'ai', 'chime'],
+        [7.0, '> RESULT: reactor stable. Pripyat stays home to 49,000 people.', 'ai', 'chime']
+      ]
+    },
+    sentences: [
+      ['WISH', 'We {wish} the operators [had stopped] the test in time.'],
+      ['IF ONLY', '{If only} an AI [had monitored] the reactor, it ^would have shut^ it down before the explosion.'],
+      ['CONDITIONAL', '{If} the engineers [had known] about the design flaw, they ^would have fixed^ the reactor years before.']
+    ],
+    draw, onFrame
+  };
+})();
+
+const SCENES = [plague, enigma, famine, quake, cherno];
+
+/* =========================================================
+   NON-SCENE VIEWS: idle, boot, menu, end
+   ========================================================= */
+const RAIN = Array.from({ length: 70 }, (_, i) => ({ x: rnd(i) * W, s: 30 + rnd(i + 9) * 80, o: rnd(i + 20) * H }));
+function drawRain(c, t, a = .16) { RAIN.forEach((r, i) => { const y = (r.o + t * r.s) % (H + 40) - 20; T(c, rnd(i + Math.floor(t * 4)) > .5 ? '1' : '0', r.x, y, { size: 16, color: rgba('g', a), glow: 0 }); }); }
+function drawIdle(c, t) {
+  drawRain(c, t);
+  T(c, 'TEMPORAL AI', 400, 198, { size: 76, align: 'center', glow: 18 });
+  T(c, 'THE AI THAT COULD HAVE CHANGED THE PAST', 400, 244, { size: 25, align: 'center', color: COL.a });
+  if (blink(t, 1.2)) T(c, '[ CLICK OR PRESS ANY KEY TO BOOT ]', 400, 330, { size: 23, align: 'center' });
+}
+function drawBoot(c, t) {
+  drawRain(c, t, .08);
+  T(c, 'TEMPORAL AI', 400, 170, { size: 60, align: 'center', glow: 16 });
+  const p = ss(0, 4.5, t);
+  c.strokeStyle = COL.g; c.lineWidth = 1; c.strokeRect(200, 220, 400, 20);
+  c.fillStyle = rgba('g', .6); c.fillRect(203, 223, 394 * p, 14);
+  T(c, `LOADING NEURAL CORE… ${Math.round(p * 100)}%`, 400, 272, { size: 20, align: 'center' });
+}
+let menuHits = [], mouse = { x: -1, y: -1 };
+const MX = i => 110 + i * 145, MY = 268;
+function drawMenu(c, t) {
+  for (let r = 60; r <= 360; r += 60) O(c, 400, MY, r, { stroke: rgba('g', .05) });
+  const a = t * 0.8; L(c, 400, MY, 400 + Math.cos(a) * 420, MY + Math.sin(a) * 420, rgba('g', .1), 2);
+  T(c, 'TEMPORAL AI', 400, 90, { size: 56, align: 'center', glow: 14 });
+  T(c, 'THE AI THAT COULD HAVE CHANGED THE PAST', 400, 124, { size: 20, align: 'center', color: COL.a });
+  T(c, 'SELECT A DESTINATION IN TIME', 400, 170, { size: 18, align: 'center', color: rgba('g', .7), glow: 0 });
+  L(c, 60, MY, 740, MY, rgba('g', .6), 2);
+  O(c, 60 + ((t * 160) % 680), MY, 3, { fill: COL.c });
+  menuHits = [];
+  SCENES.forEach((s, i) => {
+    const x = MX(i), hov = Math.abs(mouse.x - x) < 66 && mouse.y > MY - 64 && mouse.y < MY + 86;
+    const v = visited.has(s.id), col = v ? COL.c : COL.g;
+    O(c, x, MY, hov ? 17 : 13, { fill: COL.bg, stroke: col, w: 2 });
+    if (v) T(c, '✓', x, MY + 6, { size: 20, color: col, align: 'center' }); else O(c, x, MY, 4, { fill: col });
+    T(c, String(s.year), x, MY - 30, { size: hov ? 36 : 30, color: col, align: 'center' });
+    s.short.split('\n').forEach((ln, k) => T(c, ln, x, MY + 42 + k * 20, { size: 17, color: hov ? COL.w : rgba('g', .8), align: 'center', glow: 0 }));
+    menuHits.push(i);
+  });
+  T(c, 'CLICK A YEAR  ·  OR TYPE: travel 1986', 400, 405, { size: 18, align: 'center', color: rgba('g', .6), glow: 0 });
+  T(c, `EVENTS COMPLETED: ${visited.size} / 5`, 400, 432, { size: 18, align: 'center', color: visited.size === 5 ? COL.c : rgba('g', .6), glow: 0 });
+}
+function drawEnd(c, t) {
+  drawRain(c, t, .07);
+  T(c, 'TIMELINE ANALYSIS COMPLETE', 400, 78, { size: 34, align: 'center', color: COL.c });
+  L(c, 110, 150, 690, 150, rgba('c', .4), 1.5);
+  SCENES.forEach((s, i) => { const x = 110 + i * 145; O(c, x, 150, 10, { fill: COL.bg, stroke: COL.c, w: 2 }); T(c, String(s.year), x, 128, { size: 24, color: COL.c, align: 'center' }); });
+  const a1 = ss(0.5, 1.5, t), a2 = ss(1.8, 2.8, t), a3 = ss(3.2, 4.2, t);
+  T(c, 'History cannot be changed, but the future can.', 400, 236, { size: 30, align: 'center', color: rgba('w', a1) });
+  T(c, 'AI cannot fix our past, but if we use it wisely,', 400, 286, { size: 24, align: 'center', color: rgba('g', a2) });
+  T(c, 'we will not need to wish for a different one.', 400, 314, { size: 24, align: 'center', color: rgba('g', a2) });
+  T(c, 'Created by Rodrigo Farid Córdoba', 400, 392, { size: 22, align: 'center', color: rgba('a', a3) });
+}
+function drawBrief(c, t, sc) {
+  sc.draw(c, 0, 'noai');
+  c.fillStyle = 'rgba(1,6,3,.72)'; c.fillRect(0, 0, W, H);
+  T(c, String(sc.year), 400, 210, { size: 110, align: 'center', glow: 20, color: COL.a });
+  T(c, sc.title, 400, 262, { size: 34, align: 'center' });
+  if (blink(t, 1.2)) T(c, '[ AWAITING SIMULATION ]', 400, 330, { size: 21, align: 'center', color: rgba('g', .8) });
+}
+
+/* =========================================================
+   RENDER LOOP
+   ========================================================= */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let K = 1, view = { type: 'idle' }, viewStart = performance.now(), cues = [];
+function setView(v, newCues = []) {
+  AudioFX.humStop();
+  view = v; viewStart = performance.now();
+  cues = newCues.map(([t, text, cls, snd, fn]) => ({ t, text, cls, snd, fn, done: false }));
+  cv.style.cursor = v.type === 'menu' ? 'pointer' : 'default';
+}
+function resize() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.round(w * 9 / 16);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  K = cv.width / W;
+}
+function frame(now) {
+  resize();
+  const t = (now - viewStart) / 1000;
+  ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  try {
+    if (view.type === 'idle') drawIdle(ctx, t);
+    else if (view.type === 'boot') drawBoot(ctx, t);
+    else if (view.type === 'menu') drawMenu(ctx, t);
+    else if (view.type === 'end') drawEnd(ctx, t);
+    else if (view.type === 'scene') {
+      if (view.mode === 'brief') drawBrief(ctx, t, view.scene);
+      else view.scene.draw(ctx, t, view.mode);
+      hud(ctx, view.scene, view.mode, t);
+      if (view.scene.onFrame) view.scene.onFrame(t, view.mode);
+    }
+  } catch (e) { console.error(e); }
+  for (const cu of cues) {
+    if (!cu.done && t >= cu.t) {
+      cu.done = true;
+      if (cu.text) typeLine(cu.text, { cls: cu.cls, speed: 7, sound: false });
+      if (cu.snd && AudioFX[cu.snd]) AudioFX[cu.snd]();
+      if (cu.fn) cu.fn();
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function canvasPoint(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+cv.addEventListener('mousemove', e => { mouse = canvasPoint(e); });
+cv.addEventListener('mouseleave', () => { mouse = { x: -1, y: -1 }; });
+cv.addEventListener('click', e => {
+  if (view.type !== 'menu' || busy) return;
+  const p = canvasPoint(e);
+  const i = menuHits.find(i => Math.abs(p.x - MX(i)) < 66 && p.y > MY - 64 && p.y < MY + 86);
+  if (i !== undefined) exec('travel ' + SCENES[i].year);
+});
+
+/* =========================================================
+   TERMINAL
+   ========================================================= */
+const log = document.getElementById('log'), actions = document.getElementById('actions');
+const input = document.getElementById('cmd'), statusEl = document.getElementById('status');
+let busy = false, skipTyping = false, booted = false, cur = -1, lastMode = null;
+const visited = new Set();
+
+const scrollDown = () => { log.scrollTop = log.scrollHeight; };
+async function typeLine(text, { cls = '', speed = 14, html = null, sound = true } = {}) {
+  const line = document.createElement('div'); line.className = 'line ' + cls; log.appendChild(line);
+  if (speed <= 0) { line.textContent = text; }
+  else for (let i = 0; i < text.length; i++) {
+    if (skipTyping) { line.textContent = text; break; }
+    line.textContent += text[i];
+    if (sound && i % 2 === 0 && text[i] !== ' ') AudioFX.key();
+    if (i % 3 === 0) scrollDown();
+    await sleep(speed);
+  }
+  if (html) line.innerHTML = html;
+  scrollDown(); return line;
+}
+const gap = () => typeLine('', { speed: 0 });
+function setStatus(s) { statusEl.textContent = s; }
+function setActions(list) {
+  actions.innerHTML = '';
+  list.forEach(([label, cmd, cls]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+    b.addEventListener('click', () => exec(cmd)); actions.appendChild(b);
+  });
+}
+async function seq(fn) {
+  busy = true; skipTyping = false; setActions([]);
+  try { await fn(); } finally { busy = false; skipTyping = false; }
+}
+function parseMarks(s) {
+  const plain = s.replace(/[{}\[\]^]/g, '');
+  const esc = s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const html = esc.replace(/\{(.+?)\}/g, '<span class="g-trig">$1</span>')
+                  .replace(/\[(.+?)\]/g, '<span class="g-pp">$1</span>')
+                  .replace(/\^(.+?)\^/g, '<span class="g-wh">$1</span>');
+  return { plain, html };
+}
+
+/* ---------- flows ---------- */
+async function boot() {
+  if (booted) return; booted = true;
+  document.getElementById('bootCatcher').remove();
+  AudioFX.init();
+  await seq(async () => {
+    setStatus('BOOTING…'); setView({ type: 'boot' }); AudioFX.boot();
+    log.innerHTML = '';
+    await typeLine('TEMPORAL AI v1.0 — BIOS (c) 2026', { cls: 'big' });
+    await typeLine('> Initializing neural core ......... OK', { cls: 'sys', speed: 10 });
+    await typeLine('> Loading historical archives ...... OK', { cls: 'sys', speed: 10 });
+    await typeLine('> Calibrating timeline 1347–1986 ... OK', { cls: 'sys', speed: 10 });
+    await typeLine('> Connecting to Bletchley Park ..... OK', { cls: 'sys', speed: 10 });
+    await gap();
+    await typeLine('"Can machines think?" — Alan Turing, 1950', { cls: 'amb', speed: 30 });
+    await gap();
+    await typeLine('Hello, human. I am TEMPORAL AI. I travel through history to study five tragedies. In each one, I ask the same question: what would have happened if AI had existed?', { speed: 16 });
+    await gap();
+    await typeLine('Type HELP at any moment, or choose a destination.', { cls: 'sys' });
+  });
+  AudioFX.chime();
+  showMenu(true);
+}
+function menuActions() {
+  const a = SCENES.map((s, i) => [`${s.year}${visited.has(s.id) ? ' ✓' : ''}`, 'travel ' + s.year, visited.has(s.id) ? '' : 'pri']);
+  a.push(['HELP', 'help']);
+  if (visited.size === SCENES.length) a.push(['FINISH ▶', 'finish', 'aib']);
+  return a;
+}
+async function showMenu(quiet = false) {
+  await seq(async () => {
+    cur = -1; setStatus('ONLINE · SELECT A DESTINATION'); setView({ type: 'menu' });
+    if (!quiet) AudioFX.whoosh();
+    await gap();
+    await typeLine('━━━ DESTINATIONS ━━━', { cls: 'amb' });
+    for (const [i, s] of SCENES.entries()) await typeLine(`[${i + 1}] ${s.year} — ${s.title}${visited.has(s.id) ? '  ✓' : ''}`, { cls: visited.has(s.id) ? 'ai' : '', speed: 6 });
+  });
+  setActions(menuActions());
+}
+async function travel(i) {
+  await seq(async () => {
+    cur = i; const s = SCENES[i]; lastMode = null;
+    AudioFX.whoosh(); setStatus(`ONLINE · ${s.year}`);
+    setView({ type: 'scene', scene: s, mode: 'brief' });
+    await gap();
+    await typeLine(`━━━ TRAVELING TO ${s.year} ━━━`, { cls: 'amb' });
+    await typeLine(s.title, { cls: 'big' });
+    for (const d of s.desc) await typeLine(d, { speed: 12 });
+    await typeLine('Run the simulation to see what really happened.', { cls: 'sys' });
+  });
+  setActions([['▶ SIMULATE (NO AI)', 'simulate', 'redb'], ['◆ RUN AI', 'run ai', 'aib'], ['MENU', 'menu']]);
+}
+async function simulate() {
+  if (cur < 0) return typeLine('No destination selected. Type TRAVEL <year>.', { cls: 'red' });
+  const s = SCENES[cur]; lastMode = 'noai';
+  await seq(async () => {
+    setStatus(`SIMULATING ${s.year} · NO AI`);
+    await gap();
+    await typeLine('▶ SIMULATION: HISTORY WITHOUT AI', { cls: 'red', speed: 8 });
+    setView({ type: 'scene', scene: s, mode: 'noai' }, s.cues.noai);
+    await sleep(s.dur.noai * 1000 + 300);
+    skipTyping = false;
+    await typeLine('SIMULATION COMPLETE. Now let\'s see what AI could have done.', { cls: 'sys' });
+  });
+  setStatus(`ONLINE · ${s.year}`);
+  setActions([['◆ RUN AI', 'run ai', 'aib'], ['↺ REPLAY', 'replay'], ['MENU', 'menu']]);
+}
+async function runAI() {
+  if (cur < 0) return typeLine('No destination selected. Type TRAVEL <year>.', { cls: 'red' });
+  const s = SCENES[cur]; lastMode = 'ai';
+  await seq(async () => {
+    setStatus(`SIMULATING ${s.year} · AI ACTIVE`);
+    await gap();
+    await typeLine(`◆ TEMPORAL AI ACTIVATED — REWRITING ${s.year}…`, { cls: 'ai', speed: 8 });
+    AudioFX.boot();
+    setView({ type: 'scene', scene: s, mode: 'ai' }, s.cues.ai);
+    await sleep(s.dur.ai * 1000 + 300);
+    skipTyping = false;
+    await gap();
+    await typeLine('━━━ TEMPORAL REPORT ━━━', { cls: 'amb' });
+    for (const [lbl, txt] of s.sentences) {
+      const { plain, html } = parseMarks(txt);
+      await typeLine(`[${lbl}] ${plain}`, { cls: 'sent', speed: 16, html: `<span class="lbl">[${lbl}]</span> ${html}` });
+    }
+    await typeLine('', { speed: 0, cls: 'legend', html: '<span class="legend"><span class="g-trig">wish / if only / if</span> · <span class="g-pp">past perfect</span> · <span class="g-wh">would have + participle</span></span>' });
+    visited.add(s.id);
+    AudioFX.chime();
+  });
+  setStatus(`ONLINE · ${s.year} · COMPLETE`);
+  const a = [['NEXT ▶', 'next', 'pri'], ['↺ REPLAY AI', 'replay'], ['MENU', 'menu']];
+  if (visited.size === SCENES.length) a.push(['FINISH ▶', 'finish', 'aib']);
+  setActions(a);
+}
+async function finish() {
+  await seq(async () => {
+    cur = -1; setStatus('TIMELINE ANALYSIS COMPLETE'); setView({ type: 'end' }); AudioFX.chime();
+    await gap();
+    await typeLine('━━━ FINAL REPORT ━━━', { cls: 'amb' });
+    await typeLine('History cannot be changed, but the future can.', { cls: 'big', speed: 22 });
+    await typeLine('AI cannot fix our past, but if we use it wisely, we will not need to wish for a different one.', { speed: 18 });
+    await gap();
+    await typeLine('Created by Rodrigo Farid Córdoba', { cls: 'amb' });
+  });
+  setActions([['MENU', 'menu'], ['↺ RESTART', 'restart']]);
+}
+async function help() {
+  await seq(async () => {
+    await gap();
+    const lines = ['COMMANDS:',
+      '  travel <year>  → go to 1347, 1942, 1959, 1985 or 1986',
+      '  simulate       → watch history WITHOUT AI',
+      '  run ai         → rewrite history WITH AI',
+      '  replay · next  → repeat / go to the next event',
+      '  menu           → back to the timeline',
+      '  finish         → final message',
+      '  sound · clear  → sound on/off · clear the screen',
+      'Tip: click the terminal to skip the typing animation.'];
+    for (const l of lines) await typeLine(l, { cls: 'sys', speed: 4 });
+  });
+}
+
+/* ---------- command parser ---------- */
+async function exec(raw) {
+  const s = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!s) return;
+  if (!booted) return boot();
+  if (busy) { skipTyping = true; return; }
+  await typeLine('> ' + raw.trim(), { cls: 'user', speed: 0 });
+  const restore = () => setActions(cur < 0 ? menuActions() : [['▶ SIMULATE (NO AI)', 'simulate', 'redb'], ['◆ RUN AI', 'run ai', 'aib'], ['MENU', 'menu']]);
+  if (s === 'help' || s === '?') { await help(); restore(); }
+  else if (['menu', 'list', 'home', 'back'].includes(s)) showMenu();
+  else if (s.startsWith('travel') || s.startsWith('go ') || /^\d{1,4}$/.test(s)) {
+    const arg = s.replace(/^(travel|go)\s*(to\s*)?/, '').trim();
+    const n = parseInt(arg, 10);
+    let i = SCENES.findIndex(sc => sc.year === n);
+    if (i < 0 && n >= 1 && n <= SCENES.length) i = n - 1;
+    if (i < 0) { await typeLine('Unknown destination. Try: travel 1347, 1942, 1959, 1985 or 1986.', { cls: 'red' }); restore(); }
+    else travel(i);
+  }
+  else if (['simulate', 'sim', 'run', 'play', 'start'].includes(s)) simulate();
+  else if (['run ai', 'ai', 'activate ai', 'use ai'].includes(s)) runAI();
+  else if (s === 'replay' || s === 'again') { if (lastMode === 'ai') runAI(); else simulate(); }
+  else if (s === 'next') travel(cur < 0 ? 0 : (cur + 1) % SCENES.length);
+  else if (['finish', 'end', 'exit'].includes(s)) finish();
+  else if (s === 'restart') { visited.clear(); log.innerHTML = ''; booted = false; document.body.appendChild(Object.assign(document.createElement('div'), { id: 'bootCatcher' })); bindCatcher(); boot(); }
+  else if (s === 'sound' || s === 'mute') toggleSound();
+  else if (s === 'clear' || s === 'cls') { log.innerHTML = ''; }
+  else if (s === 'hello' || s === 'hi') await typeLine('Hello, human. Type HELP to see what I can do.', { cls: 'ai' });
+  else if (s.includes('turing')) await typeLine('Alan Turing (1912–1954): mathematician, codebreaker and father of computer science and AI.', { cls: 'ai' });
+  else await typeLine(`Unknown command: "${raw.trim()}". Type HELP.`, { cls: 'red' });
+}
+
+/* ---------- input wiring ---------- */
+document.getElementById('prompt').addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; exec(v); });
+log.addEventListener('click', () => { if (busy) skipTyping = true; });
+function toggleSound() { AudioFX.init(); const on = AudioFX.toggle(); document.getElementById('snd').textContent = 'SOUND: ' + (on ? 'ON' : 'OFF'); }
+document.getElementById('snd').addEventListener('click', e => { e.stopPropagation(); toggleSound(); });
+function bindCatcher() { const bc = document.getElementById('bootCatcher'); if (bc) bc.addEventListener('click', boot); }
+bindCatcher();
+window.addEventListener('keydown', e => {
+  if (!booted) { e.preventDefault(); boot(); return; }
+  if (busy && (e.key === 'Enter' || e.key === ' ') && document.activeElement !== input) { skipTyping = true; e.preventDefault(); return; }
+  if (document.activeElement !== input && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) input.focus();
+});
+typeLine('> SYSTEM OFFLINE. Click anywhere or press any key to boot.', { cls: 'sys', speed: 0 });
+</script>
+</body>
+</html>
