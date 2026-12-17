@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episteme · Video 1</title>
+<meta name="claude:search" content="Brochure interactivo con estética de consola y plano científico azul (cianotipo) que presenta Episteme, un agente analista de datos local, en diez pantallas navegables con el teclado. Arranca como una computadora antigua, escribe sus comandos y tiene sonidos sintetizados. Contrasta doxa (un número inventado) con episteme (números con procedencia que se pueden tocar), e incluye el PEAS, la tasa de éxito, un simulador de la versión base y sus fallas con Palmer Penguins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#071726;--panel:#0b2136;--line:#1c3a55;--grid:#0d2840;--ink:#d9ecff;--sys:#6c8ba8;--epi:#59e0d0;--doxa:#ff7a59;--warn:#ffd166;--px:'VT323','Courier New',monospace;--mono:'IBM Plex Mono','Courier New',monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;color:var(--ink);font:15px/1.6 var(--mono);overflow:hidden}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1;margin:0;text-shadow:0 0 8px #59e0d055}
+h2{font-size:clamp(34px,4.6vw,58px)}
+h3{font-size:24px;line-height:1.1}
+p{margin:0}
+.sys{color:var(--sys)}
+.n{font:inherit;background:none;border:0;padding:0;color:var(--epi);cursor:help;text-decoration:underline dotted;text-underline-offset:4px;text-shadow:0 0 8px #59e0d088}
+.n.dx{color:var(--doxa);text-shadow:0 0 8px #ff7a5988}
+.n.wn{color:var(--warn);text-shadow:0 0 8px #ffd16688}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--epi);outline-offset:3px}
+.scan{pointer-events:none;position:fixed;inset:0;z-index:20;background:repeating-linear-gradient(to bottom,transparent 0 2px,#00000038 3px)}
+.vig{pointer-events:none;position:fixed;inset:0;z-index:21;box-shadow:inset 0 0 160px #000c}
+body.flick main{animation:flick 7s infinite}
+@keyframes flick{0%,100%{opacity:1}49%{opacity:1}50%{opacity:.95}51%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:fixed;inset:0 0 auto 0;height:50px;display:flex;align-items:center;gap:16px;padding:0 max(3vw,16px);background:linear-gradient(var(--bg) 70%,transparent);z-index:10;font-family:var(--px);font-size:22px;border-bottom:1px solid var(--line)}
+#top b{font-weight:400;color:var(--epi);text-shadow:0 0 8px #59e0d088;letter-spacing:1px}
+#here{color:var(--sys);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd{font-family:var(--px);font-size:18px;background:none;border:1px solid var(--line);color:var(--sys);padding:2px 10px;min-height:32px;cursor:pointer}
+#snd:hover{color:var(--ink);border-color:var(--sys)}
+#count{color:var(--sys)}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:70px max(5vw,16px) 90px;display:flex}
+.w{max-width:1240px;width:100%;margin:auto;display:flex;flex-direction:column;gap:24px}
+.cmd{font-family:var(--px);font-size:24px;color:var(--epi);min-height:1.2em}
+.cmd::before{content:"$ ";color:var(--sys)}
+.cmd.typing::after{content:"█";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#bar{position:fixed;inset:auto 0 0 0;height:60px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,16px);background:linear-gradient(transparent,var(--bg) 40%);z-index:10;font-family:var(--px);font-size:19px}
+#bar .hint{flex:1;color:var(--sys)}
+#bar button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:22px}
+#bar button:hover{border-color:var(--epi);color:var(--epi)}
+@media(max-width:600px){#bar .hint{font-size:16px;line-height:1.1}#top{font-size:18px}}
+</style>
+<header id="top"><b>■ EPISTEME</b><span id="here">episteme --doxa</span><button id="snd" type="button">SONIDO: SÍ</button><span id="count">1/10</span></header>
+
+<main id="deck">
+
+<style>
+#gancho .q{font-family:var(--px);font-size:clamp(46px,7.6vw,108px);line-height:.95;max-width:16ch}
+#gancho .q span{display:inline-block}
+.on#gancho .q span{animation:word .3s both;animation-delay:calc(.3s + var(--i)*110ms)}
+@keyframes word{from{opacity:0;filter:blur(3px)}}
+#gancho .stamp{align-self:flex-start;font-family:var(--px);color:var(--doxa);border:3px solid var(--doxa);padding:6px 16px;transform:rotate(-4deg);font-size:clamp(26px,3vw,38px);text-shadow:0 0 10px #ff7a5999;box-shadow:0 0 18px #ff7a5933}
+.on#gancho .stamp{animation:stamp .35s 1.5s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-4deg) scale(1.8)}}
+#gancho .def{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;max-width:680px}
+#gancho .def b{font-family:var(--px);font-weight:400;font-size:30px;color:var(--doxa);line-height:1}
+</style>
+<section class="s" id="gancho" data-cmd="episteme --doxa">
+<div class="w">
+<p class="cmd">pregunta "¿Cuál fue el promedio de ventas de mi empresa el mes pasado?"</p>
+<p class="q"><span style="--i:0">«El</span> <span style="--i:1">promedio</span> <span style="--i:2">de</span> <span style="--i:3">ventas</span> <span style="--i:4">es</span> <span style="--i:5">de</span> <span style="--i:6"><button class="n dx" data-k="cien">100 millones</button>.»</span></p>
+<p class="stamp">SIN PROCEDENCIA</p>
+<div class="def"><b>δόξα</b><span>doxa: lo que parece cierto. Un modelo de lenguaje pequeño lo dijo con toda seguridad, sin haber visto un solo dato.</span></div>
+<p class="sys">» toca el número</p>
+</div>
+</section>
+
+<style>
+#portada h1{font-size:clamp(72px,12vw,160px);color:var(--epi);text-shadow:0 0 18px #59e0d077;letter-spacing:2px}
+#portada .gr{font-family:var(--px);font-size:clamp(26px,3.4vw,42px)}
+#portada .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#portada .vs p{border:1px solid var(--line);padding:12px 16px;background:#071726cc}
+#portada .vs p:first-child{border-color:var(--doxa)}
+#portada .vs p:first-child b{color:var(--doxa)}
+#portada .vs p:last-child{border-color:var(--epi)}
+#portada .vs b{font-family:var(--px);font-weight:400;font-size:26px;display:block;color:var(--epi)}
+#portada .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;border-top:1px dashed var(--line);padding-top:16px}
+#portada .team p{color:var(--sys);font-size:13px}
+#portada .team b{display:block;color:var(--ink);font-family:var(--px);font-weight:400;font-size:26px}
+</style>
+<section class="s" id="portada" data-cmd="episteme --presentacion">
+<div class="w">
+<p class="cmd">episteme --presentacion</p>
+<h1>EPISTEME</h1>
+<p class="gr">ἐπιστήμη · conocimiento justificado</p>
+<div class="vs"><p><b>δόξα</b>un número que suena bien</p><p><b>ἐπιστήμη</b>un número que puede decir de dónde viene</p></div>
+<p class="sys" style="max-width:70ch">Un agente analista de datos que corre local con Ollama, revisa los supuestos antes de cada prueba y no reporta ningún número que no venga de una herramienta. Video 1 de 5: el problema y el agente.</p>
+<div class="team"><p><b>Daniela Bravo González</b>memoria y contexto</p><p><b>Rafael González Reyes</b>experimentos</p><p><b>Rodrigo Farid Córdoba</b>el ciclo y las herramientas</p></div>
+</div>
+</section>
+
+<style>
+#problema .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:st}
+#problema .step{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+#problema .step i{font-style:normal;color:var(--sys);font-size:12px}
+.on#problema .step{animation:lit .7s both;animation-delay:calc(.6s + var(--i)*.4s)}
+@keyframes lit{from{border-color:var(--epi);box-shadow:0 0 16px #59e0d055;color:var(--epi)}}
+#problema .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+#problema .box{border:1px solid var(--line);background:#071726cc;padding:18px;display:flex;flex-direction:column;gap:8px}
+#problema .box.bad{border-color:var(--doxa)}
+#problema .box.bad h3{color:var(--doxa);text-shadow:0 0 8px #ff7a5966}
+#problema ul{margin:0;padding-left:20px;color:var(--sys)}
+#problema li::marker{content:"✗ ";color:var(--doxa)}
+</style>
+<section class="s" id="problema" data-cmd="episteme --problema">
+<div class="w">
+<p class="cmd">episteme --problema</p>
+<h2>Analizar un CSV casi siempre es el mismo proceso</h2>
+<div class="steps">
+<div class="step" style="--i:0"><i>paso 1</i><h3>Perfilar</h3></div>
+<div class="step" style="--i:1"><i>paso 2</i><h3>Limpiar</h3></div>
+<div class="step" style="--i:2"><i>paso 3</i><h3>Revisar supuestos</h3></div>
+<div class="step" style="--i:3"><i>paso 4</i><h3>Elegir la prueba</h3></div>
+<div class="step" style="--i:4"><i>paso 5</i><h3>Documentar</h3></div>
+</div>
+<div class="two">
+<div class="box"><h3>Hoy</h3><p class="sys">A mano, o con un script que corre siempre los mismos cálculos, sin importar la pregunta.</p></div>
+<div class="box bad"><h3>Asistentes en la nube</h3><ul><li>Inventan números</li><li>Aplican pruebas sin revisar supuestos</li><li>No sirven con datos que no deben salir de la organización</li></ul></div>
+</div>
+</div>
+</section>
+
+<style>
+#agente .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+#agente .box{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
+#agente .box.ag{border-color:var(--epi)}
+#agente svg{width:100%;height:auto;max-height:220px;display:block}
+#agente svg text{font-family:var(--px);font-size:22px;fill:#d9ecff}
+#agente .why b{color:var(--epi);font-weight:400}
+</style>
+<section class="s" id="agente" data-cmd="episteme --agente">
+<div class="w">
+<p class="cmd">episteme --agente</p>
+<h2>Lo que lo hace agente es el ciclo, no el modelo</h2>
+<div class="two">
+<div class="box">
+<h3>Chatbot: una sola vuelta</h3>
+<svg viewBox="0 0 420 150" role="img" aria-label="Chatbot: pregunta, texto y fin, en línea recta">
+<line x1="60" y1="70" x2="360" y2="70" stroke="#1c3a55" stroke-width="3"/>
+<g fill="#0b2136" stroke="#6c8ba8" stroke-width="2"><circle cx="60" cy="70" r="10"/><circle cx="210" cy="70" r="10"/><circle cx="360" cy="70" r="10"/></g>
+<text x="60" y="115" text-anchor="middle">pregunta</text><text x="210" y="115" text-anchor="middle">texto</text><text x="360" y="115" text-anchor="middle">fin</text>
+<circle r="7" fill="#6c8ba8"><animateMotion dur="2.4s" fill="freeze" path="M60 70 H360"/></circle>
+</svg>
+<p class="sys">Entra una pregunta, sale texto y se acaba.</p>
+</div>
+<div class="box ag">
+<h3 style="color:var(--epi)">Agente: un ciclo hasta cumplir la meta</h3>
+<svg viewBox="0 0 420 260" role="img" aria-label="Agente: percibir, decidir, actuar y observar, en ciclo">
+<circle cx="210" cy="130" r="88" fill="none" stroke="#1c3a55" stroke-width="3" stroke-dasharray="6 6"/>
+<g fill="#0b2136" stroke="#59e0d0" stroke-width="2"><circle cx="210" cy="42" r="10"/><circle cx="298" cy="130" r="10"/><circle cx="210" cy="218" r="10"/><circle cx="122" cy="130" r="10"/></g>
+<text x="210" y="22" text-anchor="middle">percibir</text><text x="316" y="137">decidir</text><text x="210" y="254" text-anchor="middle">actuar</text><text x="104" y="137" text-anchor="end">observar</text>
+<text x="210" y="138" text-anchor="middle" style="fill:#6c8ba8">LLM</text>
+<circle r="8" fill="#59e0d0"><animateMotion dur="4s" repeatCount="indefinite" path="M210 42 A88 88 0 1 1 209.9 42"/></circle>
+</svg>
+<p class="sys">Percibe los datos y lo que regresan sus herramientas, actúa, observa y repite. Se juzga con una medida externa.</p>
+</div>
+</div>
+<p class="why">Usamos un LLM porque las preguntas cambian de redacción y elegir el análisis correcto es una <b>decisión</b> que un script fijo no toma.</p>
+</div>
+</section>
+
+<style>
+#peas .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+#peas .c{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:8px}
+#peas .c em{font-style:normal;font-family:var(--px);font-size:64px;color:var(--epi);line-height:.8;text-shadow:0 0 12px #59e0d077}
+#peas .c.p{border-style:dashed}
+#peas .c.p em{color:var(--sys);text-shadow:none}
+#peas .c a{color:var(--epi)}
+#peas code{font-family:var(--mono);font-size:13px;color:var(--epi)}
+</style>
+<section class="s" id="peas" data-cmd="episteme --peas">
+<div class="w">
+<p class="cmd">episteme --peas</p>
+<h2>El PEAS de Episteme</h2>
+<div class="g">
+<div class="c"><em>S</em><h3>Sensores</h3><p class="sys">La pregunta del usuario y los resultados o errores de cada herramienta.</p></div>
+<div class="c"><em>A</em><h3>Actuadores</h3><p class="sys"><code>perfilar_datos</code> · <code>descriptivos</code> · <code>revisar_supuestos</code> · <code>prueba_estadistica</code> · <code>limpiar_datos</code> · <code>graficar</code> · <code>exportar_script</code>, y una respuesta con la evidencia citada.</p></div>
+<div class="c"><em>E</em><h3>Entorno</h3><p class="sys">CSV públicos (Palmer Penguins, Titanic), una carpeta de salidas y el usuario. Parcialmente observable, determinista, secuencial, estático, discreto, un agente.</p></div>
+<div class="c p"><em>P</em><h3>Desempeño</h3><p class="sys">La pregunta más importante: ¿cómo sabemos si es racional? <a href="#medida" data-go="medida">siguiente pantalla →</a></p></div>
+</div>
+</div>
+</section>
+
+<style>
+#medida .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start}
+#medida .f{font-family:var(--px);font-size:clamp(34px,4.4vw,56px);line-height:1;color:var(--epi);text-shadow:0 0 10px #59e0d066}
+#medida .f small{display:block;font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--sys);margin-top:12px;text-shadow:none}
+#medida .ev{background:var(--panel);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+#medida .tabs{display:flex;flex-wrap:wrap;gap:8px}
+#medida .tabs button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;cursor:pointer;font-family:var(--px);font-size:20px;color:var(--sys)}
+#medida .tabs button[aria-pressed=true]{border-color:var(--epi);color:var(--epi)}
+#medida ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#medida li{display:grid;grid-template-columns:26px 1fr;gap:10px}
+#medida li b{font-family:var(--px);font-weight:400;font-size:26px;line-height:1}
+.ok{color:var(--epi)}.no{color:var(--doxa)}
+#medida .res{font-family:var(--px);font-size:26px}
+</style>
+<section class="s" id="medida" data-cmd="episteme --medida">
+<div class="w">
+<p class="cmd">episteme --medida</p>
+<h2>Tasa de éxito: cuántos de los <button class="n" data-k="diez">10</button> casos acierta</h2>
+<div class="top">
+<div class="f">un caso cuenta solo si cumple las tres<small>conclusión correcta · números a no más de <button class="n" data-k="tol">0.01</button> del script de referencia · prueba adecuada a los supuestos</small></div>
+<div class="ev">
+<p class="sys" style="font-size:13px">» así se califica la versión base, con sus salidas reales</p>
+<div class="tabs"><button id="evC1" aria-pressed="false" data-c="c1">C1 · faltantes</button><button id="evC2" aria-pressed="true" data-c="c2">C2 · pico por especie</button></div>
+<ol id="evList"></ol>
+<p class="res" id="evRes"></p>
+</div>
+</div>
+<p class="sys"><span style="color:var(--ink)">Medidas secundarias:</span> números que no se pueden rastrear a una herramienta (meta: <button class="n" data-k="meta0">0</button>) · reproducibilidad del script · tiempo · tokens.</p>
+</div>
+</section>
+
+<style>
+#casos .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#casos .c{border:1px solid var(--line);background:#071726cc;padding:16px;display:flex;flex-direction:column;gap:8px}
+#casos .c i{font-style:normal;font-family:var(--px);font-size:19px;color:var(--epi)}
+#casos .c.tbd{border-style:dashed}
+#casos .c.tbd i{color:var(--sys)}
+</style>
+<section class="s" id="casos" data-cmd="episteme --casos">
+<div class="w">
+<p class="cmd">episteme --casos --dataset palmer_penguins</p>
+<h2>Diez casos, cinco tipos de pregunta</h2>
+<div class="g">
+<div class="c"><i>perfilado · C1</i><h3>¿Cuántos datos faltan y en qué columnas?</h3><p class="sys">Reporta las <button class="n" data-k="filas">344</button> filas y los faltantes por columna, sin modificar el CSV.</p></div>
+<div class="c"><i>comparación de grupos · C2</i><h3>¿La longitud del pico es diferente entre especies?</h3><p class="sys">Revisa supuestos, justifica la prueba y concluye que sí hay diferencia.</p></div>
+<div class="c"><i>relaciones · C3</i><h3>¿Qué tan relacionadas están la aleta y la masa corporal?</h3><p class="sys">Correlación positiva fuerte, r = <button class="n" data-k="r">0.87</button>, sin afirmar causalidad.</p></div>
+<div class="c tbd"><i>limpieza</i><h3>Caso por definir</h3><p class="sys">Imputar o eliminar faltantes siempre en una copia.</p></div>
+<div class="c tbd"><i>sin respuesta en los datos</i><h3>Caso por definir</h3><p class="sys">El agente debe decir que los datos no alcanzan.</p></div>
+</div>
+<p class="sys">» C4 a C10 se completan antes de la evaluación (video 4) y corren igual con la versión base y con el agente.</p>
+</div>
+</section>
+
+<style>
+#base .rules{display:flex;flex-direction:column;gap:8px}
+#base .rule{display:grid;grid-template-columns:minmax(0,200px) 24px 1fr;gap:12px;align-items:center}
+#base .rule span:first-child{border:1px solid var(--epi);color:var(--epi);padding:4px 10px;text-align:center;font-family:var(--px);font-size:22px}
+#base .term{background:#04101c;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 30px #59e0d011}
+#base form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#base form span{font-family:var(--px);font-size:24px;color:var(--epi)}
+#base input{flex:1 1 260px;min-height:44px;font:16px var(--mono);background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:0 4px;caret-color:var(--epi);outline:none}
+#base input:focus{border-bottom-color:var(--epi)}
+#base form button{min-height:44px;padding:0 18px;border:1px solid var(--epi);background:#59e0d01a;color:var(--epi);font-family:var(--px);font-size:22px;cursor:pointer}
+#base .chips{display:flex;flex-wrap:wrap;gap:6px}
+#base .chips button{min-height:36px;padding:2px 10px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px;color:var(--sys)}
+#base .chips button:hover{color:var(--ink);border-color:var(--sys)}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;min-height:7.5em;font-size:14px}
+#out .rg{color:var(--epi)}#out .er{color:var(--doxa)}#out .src{color:var(--sys);font-size:12px}
+@media(max-width:600px){#base .rule{grid-template-columns:1fr;gap:2px}#base .rule span:nth-child(2){display:none}}
+</style>
+<section class="s" id="base" data-cmd="episteme_base.py --pruebalo">
+<div class="w">
+<p class="cmd">python episteme_base.py datos/penguins.csv</p>
+<h2>La versión base: un script que busca palabras clave</h2>
+<div class="rules">
+<div class="rule"><span>«diferencia»</span><span class="sys">→</span><span>prueba t o ANOVA, sin revisar supuestos</span></div>
+<div class="rule"><span>«relación»</span><span class="sys">→</span><span>Pearson, sea cual sea la variable</span></div>
+<div class="rule"><span>«faltantes»</span><span class="sys">→</span><span>perfil de los datos</span></div>
+</div>
+<div class="term">
+<form id="sim"><span>&gt;</span><input id="q" aria-label="Pregunta para la versión base" placeholder="escribe una pregunta sobre los pingüinos" autocomplete="off" spellcheck="false"><button>EJECUTAR</button></form>
+<div class="chips" id="chips"></div>
+<div id="out" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+#fallas .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+#fallas .c{background:var(--panel);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
+#fallas .c i{font-style:normal;font-family:var(--px);font-size:20px;color:var(--doxa)}
+#fallas .c.w2 i{color:var(--warn)}
+#fallas pre{margin:0;background:#04101c;padding:8px 10px;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--sys)}
+#fallas pre b{color:var(--doxa);font-weight:400}
+#fallas table{width:100%;border-collapse:collapse;font-size:13px}
+#fallas td,#fallas th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+#fallas th{font-weight:400;color:var(--sys);font-size:12px}
+</style>
+<section class="s" id="fallas" data-cmd="episteme --fallas-base">
+<div class="w">
+<p class="cmd">episteme --fallas-base</p>
+<h2>Cuatro decisiones que un script fijo no toma</h2>
+<div class="g">
+<div class="c"><i>1 · redacción</i><h3>«¿Los Gentoo pesan más que los Adelie?»</h3><pre>[regla] None  [variables] []
+<b>No reconozco la pregunta (no tiene palabras clave)</b></pre><p class="sys">Los datos sí pueden contestarla; falta la palabra «diferencia».</p></div>
+<div class="c w2"><i>2 · supuestos</i><h3>Corre ANOVA sin revisarlos</h3>
+<div style="overflow-x:auto"><table><tr><th>variable</th><th>normalidad</th><th>varianzas</th></tr>
+<tr><td>pico</td><td>Gentoo p = <button class="n wn" data-k="sw_pico">0.014</button></td><td>p = <button class="n" data-k="lv_pico">0.108</button></td></tr>
+<tr><td>masa</td><td>Adelie p = <button class="n wn" data-k="sw_masa">0.032</button></td><td>p = <button class="n wn" data-k="lv_masa">0.0064</button></td></tr></table></div>
+<p class="sys">La conclusión no cambia (Kruskal-Wallis también da diferencia), pero el script acertó sin poder justificarlo.</p></div>
+<div class="c"><i>3 · tipo de variable</i><h3>«¿Hay relación entre la especie y la isla?»</h3><pre>[regla] relacion  [variables] ['species', 'island']
+<b>AttributeError: 'numpy.dtypes.ObjectDType' object has no attribute 'dtype'</b></pre><p class="sys">Intenta Pearson con texto y truena. Lo correcto era χ².</p></div>
+<div class="c"><i>4 · saber por qué no sabe</i><h3>«¿Qué especie vive más años?»</h3><pre>[regla] None  [variables] ['species']
+<b>No reconozco la pregunta (no tiene palabras clave)</b></pre><p class="sys">No inventa, pero tampoco dice lo importante: el dataset no tiene esa información.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#cierre .duel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#cierre .d{padding:18px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:#071726cc}
+#cierre .d b{font-family:var(--px);font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1}
+#cierre .d.x{border-color:var(--doxa)}
+#cierre .d.e{border-color:var(--epi);box-shadow:0 0 22px #59e0d022}
+#cierre .d small{color:var(--sys);font-size:12px}
+#cierre .d small:first-child{font-family:var(--px);font-size:24px}
+#cierre .series{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+#cierre .ep{background:var(--panel);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:4px}
+#cierre .ep i{font-style:normal;font-size:12px;color:var(--sys)}
+#cierre .ep.now{border-color:var(--epi)}
+#cierre .ep.now i{color:var(--epi)}
+#cierre .ep span{font-size:12px;color:var(--sys)}
+</style>
+<section class="s" id="cierre" data-cmd="episteme --cierre">
+<div class="w">
+<p class="cmd">episteme --cierre</p>
+<h2>De la doxa a la episteme</h2>
+<div class="duel">
+<div class="d x"><small class="no">δόξα</small><b><button class="n dx" data-k="cien">100 millones</button></b><small>procedencia: ninguna</small></div>
+<div class="d e"><small class="ok">ἐπιστήμη</small><b>r = <button class="n" data-k="r">0.8712</button></b><small>procedencia: Pearson · episteme_base.py · 17 dic 2026</small></div>
+</div>
+<div class="series">
+<div class="ep now"><i>video 1 · hoy</i><h3>El problema y el agente</h3><span>los tres</span></div>
+<div class="ep"><i>video 2</i><h3>El ciclo y las herramientas</h3><span>Rodrigo</span></div>
+<div class="ep"><i>video 3</i><h3>Memoria y contexto</h3><span>Daniela</span></div>
+<div class="ep"><i>video 4</i><h3>Experimentos</h3><span>Rafael</span></div>
+<div class="ep"><i>video 5</i><h3>Cierre</h3><span>los tres</span></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<style>
+#pop{position:fixed;z-index:15;max-width:min(380px,calc(100vw - 32px));background:#04101c;border:1px solid var(--epi);padding:12px 14px;font-size:13px;line-height:1.55;box-shadow:0 0 24px #59e0d033}
+#pop.dx{border-color:var(--doxa);box-shadow:0 0 24px #ff7a5933}
+#pop b{display:block;font-family:var(--px);font-weight:400;font-size:20px;color:var(--epi);margin-bottom:4px}
+#pop.dx b{color:var(--doxa)}
+#pop[hidden]{display:none}
+#boot{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:24px}
+#boot .in{width:min(720px,100%);font-family:var(--px);font-size:24px;line-height:1.25;color:var(--epi);text-shadow:0 0 8px #59e0d088}
+#boot .logo{font-size:clamp(56px,10vw,110px);line-height:1;margin-bottom:12px}
+#boot .ld{height:16px;border:1px solid var(--epi);margin:14px 0;padding:2px}
+#boot .ld i{display:block;height:100%;width:0;background:var(--epi);transition:width .2s linear}
+#boot .lines{color:var(--sys);min-height:6.5em;white-space:pre-wrap}
+#boot .go{color:var(--ink);animation:blink 1.2s steps(1) infinite}
+#boot.off{display:none}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+<div id="boot" role="button" tabindex="0" aria-label="Iniciar Episteme"><div class="in"><div class="logo">EPISTEME</div><div class="lines" id="bootLines">ἐπιστήμη · conocimiento justificado</div><div class="ld"><i id="bootBar"></i></div><div class="go" id="bootGo">[ CLIC O CUALQUIER TECLA PARA INICIAR ]</div></div></div>
+
+<nav id="bar"><button id="prev" aria-label="Pantalla anterior">←</button><span class="hint">» toca cualquier número para ver de dónde viene · flechas para avanzar</span><button id="next" aria-label="Pantalla siguiente">→</button></nav>
+<div class="scan"></div><div class="vig"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const deck=$('deck'),S=[...document.querySelectorAll('.s')],here=$('here'),count=$('count'),pop=$('pop');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm)document.body.classList.add('flick');
+let cur=0,booted=false;
+
+/* sonidos sintetizados (Web Audio, sin archivos) */
+const FX=(()=>{
+ let ac=null,m=null,nb=null,on=true;
+ function init(){if(ac){if(ac.state==='suspended')ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();m=ac.createGain();m.gain.value=.4;m.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+ const ok=()=>ac&&on;
+ function tone(f,dur,{type='square',vol=.05,delay=0,slide=null}={}){if(!ok())return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(m);o.start(t);o.stop(t+dur+.05)}
+ function noise(dur,{vol=.15,freq=1000,ft='lowpass',sweep=null,delay=0}={}){if(!ok())return;const t=ac.currentTime+delay,s=ac.createBufferSource();s.buffer=nb;s.loop=true;const f=ac.createBiquadFilter();f.type=ft;f.frequency.setValueAtTime(freq,t);if(sweep)f.frequency.exponentialRampToValueAtTime(sweep,t+dur);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(m);s.start(t);s.stop(t+dur+.05)}
+ return{init,get on(){return on},toggle(){on=!on;return on},
+  key(){noise(.02,{vol:.035,freq:2800,ft:'highpass'})},
+  boot(){tone(110,.8,{type:'sawtooth',vol:.04,slide:440});tone(880,.15,{vol:.035,delay:.8});tone(1320,.25,{vol:.035,delay:.95})},
+  epi(){tone(988,.12,{type:'sine',vol:.08});tone(1319,.22,{type:'sine',vol:.07,delay:.09})},
+  doxa(){tone(92,.45,{type:'sawtooth',vol:.07,slide:70});noise(.3,{vol:.08,freq:300})},
+  stamp(){noise(.35,{vol:.35,freq:600,sweep:80});tone(80,.3,{type:'sine',vol:.25,slide:45})},
+  swoosh(){noise(.35,{vol:.06,freq:400,ft:'bandpass',sweep:2600})},
+  lit(){tone(660,.06,{vol:.03})},
+  run(){tone(520,.06,{vol:.04});tone(780,.08,{vol:.04,delay:.07})},
+  err(){tone(220,.15,{vol:.05});tone(180,.2,{vol:.05,delay:.16})}
+ }
+})();
+$('snd').onclick=e=>{e.stopPropagation();FX.init();$('snd').textContent='SONIDO: '+(FX.toggle()?'SÍ':'NO')};
+
+/* texto que se escribe solo (el texto completo está en el HTML desde el inicio) */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeInto(el,full,speed=22,sound=true){
+ if(calm){el.textContent=full;return}
+ const tok=(el._tok=(el._tok||0)+1);el.classList.add('typing');el.textContent='';
+ for(let i=0;i<full.length;i++){if(el._tok!==tok)return;el.textContent+=full[i];if(sound&&i%2===0&&full[i]!==' ')FX.key();await sleep(speed)}
+ el.classList.remove('typing');
+}
+S.forEach(s=>{const c=s.querySelector('.cmd');if(c)c.dataset.full=c.textContent});
+
+/* procedencia de cada número */
+const SRC={
+cien:{dx:1,t:'procedencia: ninguna',d:'Lo respondió un modelo de lenguaje pequeño (qwen3:1.7b) en una prueba de la Tarea 1 de Agentes Inteligentes, sin recibir ningún dato. No viene de ninguna herramienta.'},
+diez:{t:'propuesta de Episteme',d:'Sección 6: diez casos corren con la versión base y con el agente.'},
+tol:{t:'propuesta de Episteme',d:'Sección 2 (PEAS): números dentro de una tolerancia de 0.01 respecto a un script de referencia.'},
+meta0:{t:'propuesta de Episteme',d:'Sección 2: números no rastreables a una herramienta, meta 0. Un verificador revisa que cada número aparezca en la bitácora.'},
+filas:{t:'perfil · episteme_base.py',d:'Corrida del 17 dic 2026 sobre datos/penguins.csv: 344 filas, 8 columnas, 0 duplicados.'},
+r:{t:'pearson · episteme_base.py',d:'Corrida del 17 dic 2026: aleta contra masa corporal, r = 0.8712, p ≈ 4.4 × 10⁻¹⁰⁷.'},
+sw_pico:{t:'shapiro-wilk · revisar_supuestos.py',d:'Corrida del 17 dic 2026: longitud del pico de Gentoo (n = 123), p = 0.0135. No normal.'},
+lv_pico:{t:'levene · revisar_supuestos.py',d:'Corrida del 17 dic 2026: longitud del pico por especie, p = 0.1078. Varianzas iguales.'},
+sw_masa:{t:'shapiro-wilk · revisar_supuestos.py',d:'Corrida del 17 dic 2026: masa corporal de Adelie (n = 151), p = 0.0324. No normal.'},
+lv_masa:{t:'levene · revisar_supuestos.py',d:'Corrida del 17 dic 2026: masa corporal por especie, p = 0.0064. Varianzas no iguales.'}
+};
+function show(btn){
+ const s=SRC[btn.dataset.k];if(!s)return;
+ FX.init();s.dx?FX.doxa():FX.epi();
+ pop.className=s.dx?'dx':'';pop.innerHTML='';
+ const b=document.createElement('b');b.textContent='$ '+s.t;const p=document.createElement('span');
+ pop.append(b,p);pop.hidden=false;
+ const r=btn.getBoundingClientRect(),pw=pop.offsetWidth;
+ pop.style.left=Math.min(Math.max(16,r.left),innerWidth-pw-16)+'px';
+ const place=()=>{const ph=pop.offsetHeight;let y=r.bottom+10;if(y+ph>innerHeight-16)y=Math.max(16,r.top-ph-10);pop.style.top=y+'px'};
+ p.textContent=s.d;place();typeInto(p,s.d,8,false);
+}
+document.addEventListener('click',e=>{const n=e.target.closest('.n');if(n){show(n);e.stopPropagation();return}if(!e.target.closest('#pop'))pop.hidden=true});
+
+/* navegación */
+function go(i){i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:calm?'auto':'smooth'})}
+function enter(i){
+ const s=S[i];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');
+ const c=s.querySelector('.cmd');if(c&&booted)typeInto(c,c.dataset.full);
+ if(!booted)return;
+ FX.swoosh();
+ if(s.id==='gancho')setTimeout(()=>{if(S[cur]===s)FX.stamp()},1500);
+ if(s.id==='problema')for(let k=0;k<5;k++)setTimeout(()=>{if(S[cur]===s)FX.lit()},600+k*400);
+}
+function mark(i){
+ if(i===cur&&S[i].classList.contains('on'))return;
+ cur=i;S.forEach((s,k)=>{if(k!==i)s.classList.remove('on')});
+ here.textContent=S[i].dataset.cmd;count.textContent=(i+1)+'/'+S.length;
+ if(location.hash!=='#'+S[i].id)history.replaceState(null,'','#'+S[i].id);
+ pop.hidden=true;enter(i);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(S.indexOf(e.target))}),{root:deck,threshold:.6});
+S.forEach(s=>io.observe(s));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+ if(!booted){e.preventDefault();boot();return}
+ if(e.target.matches('input'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Escape')pop.hidden=true;
+});
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(S.findIndex(s=>s.id===a.dataset.go))});
+function fromHash(){const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0)deck.scrollLeft=i*deck.clientWidth}
+addEventListener('hashchange',fromHash);
+const rz=new ResizeObserver(()=>{deck.scrollLeft=cur*deck.clientWidth});rz.observe(deck);
+fromHash();
+
+/* arranque */
+const BOOT=['> núcleo epistémico ............. OK','> datos/penguins.csv ............. 344 filas','> verificador de procedencia ...... OK','> doxa detectada en la entrada .... 1'];
+async function boot(){
+ if(booted)return;booted=true;FX.init();FX.boot();
+ const L=$('bootLines'),B=$('bootBar');$('bootGo').textContent='';L.textContent='';
+ for(let k=0;k<BOOT.length;k++){if(!calm)await sleep(260);L.textContent+=(k?'\n':'')+BOOT[k];FX.key();B.style.width=((k+1)/BOOT.length*100)+'%'}
+ if(!calm)await sleep(450);
+ $('boot').classList.add('off');
+ const i=Math.round(deck.scrollLeft/deck.clientWidth);cur=-1;mark(i);
+}
+$('boot').addEventListener('click',boot);
+requestAnimationFrame(()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);here.textContent=S[cur].dataset.cmd;count.textContent=(cur+1)+'/'+S.length});
+
+/* evaluador de la tasa de éxito */
+const EV={
+c1:{items:[[1,'Conclusión correcta','344 filas; faltan 2 en cada medida y 11 en sexo, igual que la referencia'],[1,'Números a ≤ 0.01','conteos exactos'],[1,'Prueba adecuada','no aplica: es un perfil, no una prueba']],res:'✓ cuenta como acierto'},
+c2:{items:[[1,'Conclusión correcta','«hay diferencia» entre especies'],[1,'Números a ≤ 0.01','F = 410.60, si la referencia también usa ANOVA'],[0,'Prueba adecuada','nunca revisó supuestos; Gentoo no es normal en el pico']],res:'✗ no cuenta: acertó sin justificar la prueba'}
+};
+const evList=$('evList'),evRes=$('evRes');
+function ev(c,snd){
+ const d=EV[c];
+ evList.innerHTML=d.items.map(([ok,t,x])=>'<li><b class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</b><span>'+t+'<br><span class="sys" style="font-size:13px">'+x+'</span></span></li>').join('');
+ const all=d.items.every(i=>i[0]);evRes.textContent=d.res;evRes.className='res '+(all?'ok':'no');
+ document.querySelectorAll('#medida .tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+ if(snd){FX.init();all?FX.epi():FX.err()}
+}
+document.querySelectorAll('#medida .tabs button').forEach(b=>b.onclick=()=>ev(b.dataset.c,1));
+ev('c2');
+
+/* simulador: misma lógica que episteme_base.py */
+const SIN=[['pico','bill_length_mm'],['profundidad','bill_depth_mm'],['aleta','flipper_length_mm'],['masa','body_mass_g'],['peso','body_mass_g'],['especie','species'],['isla','island'],['sexo','sex']];
+const NUM=new Set(['bill_length_mm','bill_depth_mm','flipper_length_mm','body_mass_g']);
+const REG=[['perfil',['falta','faltantes','nulos']],['diferencia',['diferencia','diferente']],['relacion',['relacion','relacionad','correlacion']]];
+const NG={species:3,island:3,sex:2};
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const py=a=>'['+a.map(x=>"'"+x+"'").join(', ')+']';
+function vars(t){const f=SIN.filter(([p])=>t.includes(p)).map(([p,c])=>[t.indexOf(p),c]).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1));const o=[];f.forEach(([,c])=>{if(!o.includes(c))o.push(c)});return o}
+const REAL='salida real · corrida del 17 dic 2026',SAME='misma lógica que episteme_base.py',NOG='resultado no guardado en esta demo';
+function run(q){
+ const t=norm(q),reg=(REG.find(([,ws])=>ws.some(w=>t.includes(w)))||[null])[0],cols=vars(t);
+ const head='[regla] '+(reg||'None')+'  [variables] '+py(cols);
+ if(!reg)return{head,body:'No reconozco la pregunta (no tiene palabras clave)',err:1,src:SAME};
+ if(reg==='perfil')return{head,body:"{'filas': 344, 'columnas': 8, 'faltantes': {'bill_length_mm': 2, 'bill_depth_mm': 2, 'flipper_length_mm': 2, 'body_mass_g': 2, 'sex': 11}, 'duplicados': 0}",src:REAL};
+ if(reg==='diferencia'){
+  const n=cols.filter(c=>NUM.has(c)),g=cols.filter(c=>!NUM.has(c));
+  if(!n.length||!g.length)return{head,body:'ValueError: necesito una variable numérica y una de grupo; encontré '+py(cols),err:1,src:SAME};
+  if(n[0]==='bill_length_mm'&&g[0]==='species')return{head,body:"{'prueba': 'ANOVA', 'variable': 'bill_length_mm', 'grupo': 'species', 'estadistico': 410.6003, 'p': 2.6946137388898095e-91, 'conclusion': 'hay diferencia'}",src:REAL};
+  return{head,body:'Correría '+(NG[g[0]]===2?'t de Student':'ANOVA')+' de '+n[0]+' por '+g[0]+', sin revisar supuestos.',src:NOG};
+ }
+ if(cols.length<2)return{head,body:'ValueError: necesito dos variables; encontré '+py(cols),err:1,src:SAME};
+ const [x,y]=cols;
+ if(x==='flipper_length_mm'&&y==='body_mass_g')return{head,body:"{'prueba': 'Pearson', 'x': 'flipper_length_mm', 'y': 'body_mass_g', 'r': 0.8712, 'p': 4.3706809630005584e-107}",src:REAL};
+ if(x==='species'&&y==='island')return{head,body:"AttributeError: 'numpy.dtypes.ObjectDType' object has no attribute 'dtype'",err:1,src:REAL};
+ if(!NUM.has(x)||!NUM.has(y))return{head,body:'Truena: Pearson no acepta una variable de texto.',err:1,src:'error esperado; no guardado en esta demo'};
+ return{head,body:'Correría Pearson entre '+x+' y '+y+'.',src:NOG};
+}
+const out=$('out'),qi=$('q');
+let runTok=0;
+async function print(q,snd){
+ const r=run(q),tok=++runTok;out.innerHTML='';
+ const mk=(cls,txt)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;out.append(d);return d};
+ mk('','Pregunta: '+q);
+ if(snd){FX.init();FX.run()}
+ const a=mk('rg',''),b=mk(r.err?'er':'',''),c=mk('src','');
+ await typeInto(a,'  '+r.head,6,snd);if(tok!==runTok)return;
+ if(snd)r.err?FX.err():FX.epi();
+ await typeInto(b,'  '+r.body,4,false);if(tok!==runTok)return;
+ c.textContent='  # '+r.src;
+}
+$('sim').addEventListener('submit',e=>{e.preventDefault();const q=qi.value.trim();if(q)print(q,1)});
+const CH=['¿Cuántos datos faltan y en qué columnas?','¿La longitud del pico es diferente entre especies?','¿Qué tan relacionadas están la aleta y la masa corporal?','¿Los Gentoo pesan más que los Adelie?','¿Hay relación entre la especie y la isla?','¿Qué especie vive más años?'];
+CH.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{qi.value=q;print(q,1)};$('chips').append(b)});
+const r0=run(CH[3]);out.innerHTML='';[['','Pregunta: '+CH[3]],['rg','  '+r0.head],['er','  '+r0.body],['src','  # '+r0.src]].forEach(([c,t])=>{const d=document.createElement('div');d.className=c;d.textContent=t;out.append(d)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
